@@ -126,3 +126,5 @@ Alle Kurs-Seiten heißen „The Hirsch Games“. Dateien: `logo.svg` (goldene Na
 - **Seiten:** `final.html?u=N` (Endgegner, id `final-uN`, Unit 2: Big Bad Bison), `advent.html?d=N` (24 Türchen, id `adv-N`, Test auf localhost mit `?today=2026-12-05`), `series.html?ep=N` (Serie „Exchange Year“, id `tele-N`, freischalten über `const RELEASED`), `verbs.html` (Verb Blaster, id `verbs`), `album.html` + `cards.js` (Sammelkarten).
 - **Lobby:** Streak-Flamme, 👑 Flawless, Kursziel „Our Skyline“ (METAS), Ansicht „Road Trip USA“ (ZONES), Boss-Karte am Ende des Unit-Regals, Album-Link, `const START` = aktuelles Spiel, `NOSTAR` für Spiele ohne Sterne-Anzeige.
 - **Boss-Kämpfe:** Hard mode `boss.html?id=…&mode=hard` (alles eintippen, 15 s pro Wort).
+
+- Satzbau-Aufgaben: Zurücksetzen-Button immer als `btn rs` („↺ Start again – Wörter zurück“, hellblau, gestrichelt, rechts), damit er nicht wie ein Wort-Chip aussieht.

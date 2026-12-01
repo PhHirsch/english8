@@ -37,6 +37,7 @@
   body.now .btn{border-color:#3a6aa0;background:#1a2e4c}
   .btn:active{transform:translateY(2px)}
   .btn.primary{background:var(--brass);border-color:var(--brass);color:#2a1a00}
+  .btn.rs{background:#dfe7f2;border:2px dashed #5d7aa3;color:#2f4b75;font-size:16px;padding:10px 16px;margin-left:auto;font-weight:700}
   .btn.right{border-color:var(--ok)!important;color:var(--ok)!important;background:#143a24!important}
   .btn.wrong{border-color:var(--bad)!important;color:var(--bad)!important;background:#3a1414!important;animation:shake .35s}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -264,7 +265,7 @@ function rOrder(st) {
   const target = st.items[item];
   let pool = shuffle(target.map(w => ({ w }))), t = 0, ans = [];
   while (pool.map(x => x.w).join(" ") === target.join(" ") && t++ < 10) pool = shuffle(pool);
-  $("ex").innerHTML = `<div class="answerline" id="al"></div><div class="pool" id="pl"></div><div class="row" style="margin-top:10px"><button class="btn primary" id="chk">Check</button><button class="btn" id="rs">Reset</button></div>`;
+  $("ex").innerHTML = `<div class="answerline" id="al"></div><div class="pool" id="pl"></div><div class="row" style="margin-top:10px"><button class="btn primary" id="chk">Check</button><button class="btn rs" id="rs" title="Alle Wörter zurücklegen">↺ Start again – Wörter zurück</button></div>`;
   const draw = () => {
     $("al").innerHTML = ans.map((x, k) => `<span class="chip" data-k="${k}">${x.w}</span>`).join("");
     $("pl").innerHTML = pool.map((x, k) => `<span class="chip" data-k="${k}">${x.w}</span>`).join("");

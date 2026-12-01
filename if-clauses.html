@@ -41,6 +41,7 @@
   .btn{font-size:20px;padding:12px 22px;border-radius:12px;border:2px solid #4a5f9c;background:#121d3d;color:var(--txt);cursor:pointer;font-weight:600;min-width:100px}
   .btn:active{transform:translateY(2px)}
   .btn.primary{background:var(--cyan);border-color:var(--cyan);color:#04121c}
+  .btn.rs{background:#dfe7f2;border:2px dashed #5d7aa3;color:#2f4b75;font-size:16px;padding:10px 16px;margin-left:auto;font-weight:700}
   .btn.wrong{border-color:var(--bad);color:var(--bad);background:#2a0f19;animation:shake .35s}
   .btn.right{border-color:var(--ok);color:var(--ok);background:#0d2a1d}
   .btn.sel{border-color:var(--warn);color:var(--warn)}
@@ -323,7 +324,7 @@ function rOrder(st){
   while(pool.map(x=>x.w).join(" ")===target.join(" ")&&t++<10)pool=shuffle(pool);
   let ans=[];
   $("ex").innerHTML=`<div class="answerline" id="al"></div><div class="pool" id="pl"></div>
-    <div class="row"><button class="btn primary" id="chk">Check</button><button class="btn" id="rs">Reset</button></div>`;
+    <div class="row"><button class="btn primary" id="chk">Check</button><button class="btn rs" id="rs" title="Alle Wörter zurücklegen">↺ Start again – Wörter zurück</button></div>`;
   function draw(){
     $("al").innerHTML=ans.map((x,k)=>`<span class="chip" data-k="${k}">${x.w}</span>`).join("");
     $("pl").innerHTML=pool.map((x,k)=>`<span class="chip" data-k="${k}">${x.w}</span>`).join("");
