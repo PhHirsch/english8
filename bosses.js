@@ -47,5 +47,27 @@ window.BOSSART = (function () {
     <g><path d="M62 120 L138 120 L138 168 L62 168 Z" fill="#12234a"/>${[66, 82, 98, 114, 130].map(x => `<path d="M${x} 120 L${x + 8} 134 L${x + 16} 120 Z" fill="#fff"/>`).join("")}${[66, 82, 98, 114, 130].map(x => `<path d="M${x} 168 L${x + 8} 154 L${x + 16} 168 Z" fill="#fff"/>`).join("")}<animateTransform attributeName="transform" type="scale" values="1 1;1 .8;1 1" dur=".9s" repeatCount="indefinite" additive="sum"/></g>
     <rect x="132" y="96" width="8" height="18" rx="3" fill="#c9ced6"/>
     <g><rect x="150" y="170" width="30" height="8" fill="#d23b3b" transform="rotate(-15 165 174)"/><rect x="18" y="176" width="30" height="8" fill="#3fae5a" transform="rotate(10 33 180)"/></g></svg>`;
+  A.daredevil = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 170 Q50 150 100 170 T200 170 L200 200 L0 200 Z" fill="#3a9ad8"><animate attributeName="d" values="M0 170 Q50 150 100 170 T200 170 L200 200 L0 200 Z;M0 170 Q50 190 100 170 T200 170 L200 200 L0 200 Z;M0 170 Q50 150 100 170 T200 170 L200 200 L0 200 Z" dur="2s" repeatCount="indefinite"/></path>
+    <g><animateTransform attributeName="transform" type="rotate" values="-6 100 110;6 100 110;-6 100 110" dur="1.6s" repeatCount="indefinite"/>
+    <path d="M46 52 Q40 110 46 170 L154 170 Q160 110 154 52 Z" fill="#a8692e" stroke="#5a3410" stroke-width="5"/>
+    ${[66, 86, 106, 126].map(x => `<path d="M${x + 6} 54 Q${x + 2} 110 ${x + 6} 168" stroke="#7a4a1e" stroke-width="3" fill="none"/>`).join("")}
+    <rect x="40" y="62" width="120" height="12" rx="5" fill="#5f6670"/><rect x="40" y="146" width="120" height="12" rx="5" fill="#5f6670"/>
+    <path d="M60 44 Q100 4 140 44 L140 52 L60 52 Z" fill="#e0262e" stroke="#8a0a10" stroke-width="4"/><path d="M98 10 L102 10 L104 50 L96 50 Z" fill="#fff"/>
+    <rect x="60" y="80" width="80" height="34" rx="16" fill="#ffd8b0" stroke="#5a3410" stroke-width="3"/>
+    ${eyes(84, 116, 96, 9, true, "#1a1020")}
+    <path d="M82 128 Q100 140 118 128" stroke="#1a1020" stroke-width="5" fill="#fff" stroke-linecap="round"/>
+    <text x="100" y="164" font-family="Arial Black,Arial" font-size="13" fill="#ffd23a" text-anchor="middle">NIAGARA!</text></g>
+    <circle cx="30" cy="150" r="5" fill="#bfe8ff"><animate attributeName="cy" values="160;130;160" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="174" cy="150" r="4" fill="#bfe8ff"><animate attributeName="cy" values="160;126;160" dur="1.5s" repeatCount="indefinite"/></circle></svg>`;
+  A.turkey = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g><animateTransform attributeName="transform" type="rotate" values="-3 100 150;3 100 150;-3 100 150" dur="1.8s" repeatCount="indefinite"/>
+    ${["#8a3a12", "#c0702a", "#e0a23a", "#c0702a", "#8a3a12", "#e0a23a", "#c0702a"].map((c, i) => `<ellipse cx="100" cy="60" rx="20" ry="60" fill="${c}" stroke="#5a2408" stroke-width="2" transform="rotate(${-72 + i * 24} 100 118)"/>`).join("")}
+    <ellipse cx="100" cy="140" rx="50" ry="44" fill="#6a3a1a" stroke="#3a1a08" stroke-width="4"/>
+    <ellipse cx="100" cy="92" rx="26" ry="30" fill="#8a5a3a" stroke="#3a1a08" stroke-width="3"/>
+    ${eyes(90, 110, 86, 7, true, "#1a1020")}
+    <path d="M94 98 L106 98 L100 112 Z" fill="#f2b630" stroke="#a06a10" stroke-width="2"/>
+    <path d="M104 104 Q114 120 106 130 Q98 120 102 106 Z" fill="#e0262e"><animate attributeName="d" values="M104 104 Q114 120 106 130 Q98 120 102 106 Z;M104 104 Q118 118 112 130 Q100 122 102 106 Z;M104 104 Q114 120 106 130 Q98 120 102 106 Z" dur="1s" repeatCount="indefinite"/></path>
+    <path d="M80 182 L76 196 M88 182 L88 196 M112 182 L112 196 M120 182 L124 196" stroke="#f2b630" stroke-width="5" stroke-linecap="round"/></g>
+    <text x="196" y="26" font-family="Arial Black,Arial" font-size="14" fill="#ffd23a" text-anchor="end">GOBBLE!<animate attributeName="opacity" values="0;1;0" dur="1.6s" repeatCount="indefinite"/></text></svg>`;
   return A;
 })();

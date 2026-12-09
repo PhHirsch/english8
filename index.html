@@ -183,11 +183,11 @@
 <div class="ov" id="pinov" style="z-index:40"><div class="sheet pinbox" id="pinbox"></div></div>
 <div class="tour" id="tour"><div class="hole" id="hole"></div><div class="tip" id="tip"></div></div>
 
-<script src="game.js?v=12"></script>
-<script src="bosses.js?v=9"></script>
+<script src="game.js?v=13"></script>
+<script src="bosses.js?v=10"></script>
 <script src="covers.js?v=12"></script>
-<script src="vocab-u2.js?v=10"></script>
-<script src="cards.js?v=1"></script>
+<script src="vocab-u2.js?v=10"></script><script src="vocab-u3.js?v=1"></script>
+<script src="cards.js?v=2"></script>
 <script>
 /* ===== Seiten-Einstellungen (für jede Klasse anpassen) ===== */
 const SITE = { title: "ENGLISH 8", sub: "ENGLISH 8 · E-KURS" };
@@ -198,11 +198,12 @@ const GRAMMAR = [
   {id:"modals-time", unit:"u2", icon:"⏳", file:"time-machine.html", topic:"Modal auxiliaries", name:"The Time Machine", info:"Jump between 1870 and today. Find five missing parts – and use the right forms to get home.", accent:"#a07a2a", color:"linear-gradient(135deg,#4a3418,#8a6a2a)", isNew:true},
   {id:"modals-storm", unit:"u2", icon:"🌪️", file:"storm-chasers.html", topic:"Modal auxiliaries", name:"Storm Chasers", info:"A huge tornado is coming! Race Team Twister through Kansas and film it first.", accent:"#6a7a8c", color:"linear-gradient(135deg,#2a3440,#5a6a7c)", isNew:true},
   {id:"if-clauses", unit:"u2", icon:"🚀", file:"if-clauses.html", topic:"If clauses (type I)", name:"Mission Orion", info:"A meteorite has hit the space station. Repair all systems before the oxygen runs out.", accent:"#2b4a8f", color:"linear-gradient(135deg,#16224a,#2b4a8f)"},
-  {id:"one-ones", unit:"u2", icon:"🕵️", file:"one-ones.html", topic:"one / ones", name:"The Camden Market Case", info:"Somebody has stolen a camera. Talk to the witnesses and find the thief.", accent:"#8a6a36", color:"linear-gradient(135deg,#4a3a22,#8a6a36)"}
-];
+  {id:"one-ones", unit:"u2", icon:"🕵️", file:"one-ones.html", topic:"one / ones", name:"The Camden Market Case", info:"Somebody has stolen a camera. Talk to the witnesses and find the thief.", accent:"#8a6a36", color:"linear-gradient(135deg,#4a3a22,#8a6a36)"},
+  {id:"tags-thanksgiving", unit:"u3", from:"2026-12-15", icon:"🦃", file:"thanksgiving.html", topic:"Question tags", name:"The Missing Turkey", info:"Thanksgiving at the Millers' – and the turkey is gone! Talk to everybody with question tags and solve the mystery. About 10 minutes.", accent:"#ff9a2e", color:"linear-gradient(135deg,#4a2410,#ff9a2e)"},
+].filter(g => !g.from || new Date() >= new Date(g.from + "T00:00:00"));
 /* Überschriften der Units ohne Vokabeldatei (Schlüssel wie GRAMMAR.unit) */
 const UNITS = {};
-const BOSSCOL = {tornado:["#3a4256","#6a7a96"],robot:["#2a3a4a","#4a6a8a"],ghost:["#2a2a5a","#5a5aa0"],bossy:["#5a1e1a","#a0402a"],slime:["#1e4a24","#3f8a2a"],manager:["#2e1d5a","#6a3cb0"],locker:["#12305a","#2a68b8"]};
+const BOSSCOL = {tornado:["#3a4256","#6a7a96"],robot:["#2a3a4a","#4a6a8a"],ghost:["#2a2a5a","#5a5aa0"],bossy:["#5a1e1a","#a0402a"],slime:["#1e4a24","#3f8a2a"],manager:["#2e1d5a","#6a3cb0"],locker:["#12305a","#2a68b8"],daredevil:["#0e3a5a","#2a8ac0"],turkey:["#5a2a10","#c0702a"]};
 const $ = id => document.getElementById(id);
 let SCORES = {}, SEL = null;
 

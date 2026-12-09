@@ -12,7 +12,7 @@ window.CROMOS = [
 ];
 /* Vokabel-Bosse bekommen automatisch eine Karte */
 (function () {
-  const E = { tornado: "🌪️", robot: "🤖", ghost: "👻", bossy: "😠", slime: "🟢", manager: "💼", locker: "🗄️" };
+  const E = { tornado: "🌪️", robot: "🤖", ghost: "👻", bossy: "😠", slime: "🟢", manager: "💼", locker: "🗄️", daredevil: "🛢️", turkey: "🦃" };
   Object.values(window.VOCAB || {}).forEach(u => u.sections.forEach(s => window.CROMOS.splice(window.CROMOS.length - 3, 0, { id: s.id, f: E[s.boss] || "👾", n: s.bossName, c: "#4a1a5a", t: "Vocabulary boss: " + s.title + ". Beaten – the words are yours!", de: "Vokabel-Boss " + (s.part || "") })));
 })();
 window.cromoState = function (s, id) {

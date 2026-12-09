@@ -1,7 +1,7 @@
 import json,sys,re
 cat=json.load(open("catalog.json"))
 url=sys.argv[1] if len(sys.argv)>1 else ""
-ACTIVE_UNITS=[1,2]  # <- hier freischalten, wenn eine neue Unit beginnt
+ACTIVE_UNITS=[1,2,3]  # <- hier freischalten, wenn eine neue Unit beginnt
 head=open("game_head.part").read()
 slots=json.loads(re.search(r"const SLOTS = (\[.*?\]);",head).group(1))
 default=re.search(r"const DEFAULT = (\{.*?\});",head).group(1)

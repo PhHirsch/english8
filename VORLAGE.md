@@ -128,3 +128,5 @@ Alle Kurs-Seiten heißen „The Hirsch Games“. Dateien: `logo.svg` (goldene Na
 - **Boss-Kämpfe:** Hard mode `boss.html?id=…&mode=hard` (alles eintippen, 15 s pro Wort).
 
 - Satzbau-Aufgaben: Zurücksetzen-Button immer als `btn rs` („↺ Start again – Wörter zurück“, hellblau, gestrichelt, rechts), damit er nicht wie ein Wort-Chip aussieht.
+
+- Neue Inhalte zeitgesteuert: `from: "JJJJ-MM-TT"` bei Vokabel-Abschnitten (vocab-uX.js) und GRAMMAR-Einträgen (index.html) → erscheint erst ab diesem Tag.

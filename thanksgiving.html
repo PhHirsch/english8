@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>The Missing Turkey · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#4a2410 0%,#160904 70%);--panel:#2a160a;--txt:#fff4e6;--muted:#e0bf98;--line:#5e3a1e;--btn:#3a2010;--accent:#ff9a2e;--accentTxt:#2a1000;--accent2:#ffd08a;--bubble:#3a2212;--input:#1c0e06;--ok:#7be59a;--bad:#ff8a7a}
+  .room{position:relative;height:170px;background:linear-gradient(180deg,#7a4a2a 0%,#8a5634 58%,#5a3418 58%,#4a2a12 100%);overflow:hidden}
+  .win{position:absolute;left:18px;top:14px;width:70px;height:56px;border:5px solid #3a1e0a;background:linear-gradient(#bcd8ff,#eaf4ff);border-radius:4px}
+  .win::after{content:"❄️ ❄️";position:absolute;inset:0;font-size:14px;text-align:center;line-height:50px}
+  .sign{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#2a160a;color:#ffd08a;font-weight:800;padding:3px 14px;border-radius:10px;font-size:14px;letter-spacing:.08em;white-space:nowrap}
+  .table{position:absolute;left:96px;right:96px;bottom:16px;height:52px;border-radius:50%;background:#f4ead8;border:4px solid #c9a46a;display:flex;align-items:center;justify-content:center;gap:10px;font-size:26px}
+  .platter{font-size:34px}
+  .platter.gone{opacity:.25;filter:grayscale(1)}
+  .guests{position:absolute;left:100px;right:100px;bottom:66px;display:flex;justify-content:space-around;font-size:30px}
+  .me{position:absolute;right:14px;bottom:20px;width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid #ff9a2e;background:#fff}
+  .dog{position:absolute;left:18px;bottom:16px;font-size:40px;transition:all .5s}
+  .dog.hide{opacity:0}
+  .stat2{display:flex;justify-content:space-between;padding:7px 12px;font-size:14px;color:var(--muted)}
+  .clues{display:flex;gap:6px;font-size:18px}
+  .clues span.e{opacity:.25;filter:grayscale(1)}
+  table.v td:nth-child(2){color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=13"></script>
+<script src="engine.js?v=2"></script>
+<script>
+const K = (f, n) => ({face: f, name: n}), Y = {av: true, name: "You"};
+const GR = K("👵🏾", "Grandma Brenda"), MA = K("👨🏾", "Mark"), JU = K("👩🏾", "Julia"), JA = K("🧑🏾", "Jacob"), RO = K("👴🏿", "Robert");
+const RULE = `<table class="t v"><tr><th>Aussagesatz</th><th>Question tag</th></tr>
+  <tr><td>It's cold, (+)</td><td>isn't it? (–)</td></tr>
+  <tr><td>You aren't hungry, (–)</td><td>are you? (+)</td></tr>
+  <tr><td>She can cook, (+)</td><td>can't she? (–)</td></tr>
+  <tr><td>You like turkey, (Vollverb)</td><td>don't you?</td></tr>
+  <tr><td>Jacob wants ham, (Vollverb)</td><td>doesn't he?</td></tr>
+  <tr><td>You met Brenda, (Vollverb)</td><td>didn't you?</td></tr></table>`;
+const CLUE = ["🔍", "🐾", "🦴", "📱"];
+JUEGO.start({
+  id: "tags-thanksgiving", key: "e8-thanksgiving-tags", noHard: true, icon: "🦃", topic: "Question tags", title: "The Missing Turkey", time: "about 10 minutes",
+  intro: `<p>It's Thanksgiving at the Millers' house in Boston. 🍂 Everybody is hungry – but when Julia opens the oven door, <b>the turkey is gone!</b> 😱</p>
+    <p>Grandma Brenda asks you to find out what happened. Talk to everybody in the house. Small talk is important in the USA – so keep the conversation going with <b>question tags</b> (…, isn't it? / …, don't you?).</p>
+    <p class="de">Bei den Millers ist an Thanksgiving der Truthahn verschwunden. Finde heraus, was passiert ist. Damit die Gespräche nicht abreißen, benutzt du question tags – im Deutschen „nicht wahr?“ oder „oder?“.</p>`,
+  goLabel: "🔍 Find the turkey!",
+  rulesLabel: "Question tags",
+  rules: `<h2>Question tags (G6, SB p. 165)</h2>
+    <div class="rule">Aussage <b>positiv (+)</b> → tag <b>negativ (–)</b> · Aussage <b>negativ (–)</b> → tag <b>positiv (+)</b></div>
+    <div class="rule">Hilfsverb aus dem Satz nehmen (is, are, was, were, can …). Bei <b>Vollverben</b>: <b>do / does / did</b> bzw. <b>don't / doesn't / didn't</b>.</div>
+    <div class="rule">Negative tags immer mit <b>Kurzform</b> (isn't, don't …). Komma vor dem tag!</div>${RULE}`,
+  stages: [
+    { label: "Part 1", title: "Grandma's notes", go: "Let's start!",
+      memo: `📌 + Satz → – tag · – Satz → + tag · Vollverb → do / does / did`,
+      intro: `<div class="who"><div class="face">👵🏾</div><div><b class="n">Grandma Brenda</b>I wrote down what people said before the turkey disappeared. Look at the end of each sentence:</div></div>
+        <div class="rule"><span class="ex">Robert: It's freezing outside, <b>isn't it</b>?</span><br><span class="ex">Robert: You came all the way from Miami, <b>didn't you</b>?</span><br><span class="ex">Robert: You eat chocolates, <b>don't you</b>?</span><br><span class="ex">Mark: You aren't hungry yet, <b>are you</b>?</span></div>
+        <p class="de">Schau dir das Ende der Sätze an. Was passiert mit dem Verb? Finde die Regel selbst heraus!</p>`,
+      tasks: [
+        { t: "choice", keep: true, q: "<i>It's freezing outside, <b>isn't it</b>?</i> – Der Satz ist positiv. Wie ist der tag?", opts: ["auch positiv", "negativ", "eine Frage mit what"], a: "negativ", hint: "It's (+) → isn't it (–). Positiver Satz → negativer tag." },
+        { t: "choice", keep: true, q: "<i>You aren't hungry yet, <b>are you</b>?</i> – Der Satz ist negativ. Wie ist der tag?", opts: ["positiv", "auch negativ"], a: "positiv", hint: "aren't (–) → are you (+). Negativer Satz → positiver tag." },
+        { t: "choice", keep: true, q: "<i>You eat chocolates, <b>don't you</b>?</i> – Woher kommt <b>don't</b>?", opts: ["eat ist ein Vollverb → do/don't", "don't steht schon im Satz", "chocolates ist Plural"], a: "eat ist ein Vollverb → do/don't", hint: "Ohne Hilfsverb im Satz brauchst du do / does / did." },
+        { t: "choice", keep: true, q: "<i>You came all the way from Miami, <b>___ you</b>?</i> – <b>came</b> ist simple past. Welcher tag?", opts: ["don't", "didn't", "weren't"], a: "didn't", hint: "Vollverb im simple past → didn't." }
+      ] },
+    { label: "Part 2", title: "Talking to the guests", shuffle: true,
+      memo: `📌 Hilfsverb aus dem Satz nehmen: is → isn't · are → aren't · was → wasn't · can → can't (und umgekehrt)`,
+      intro: `<p>Now talk to the people in the house. Choose the right question tag.</p><p class="de">Wähle den passenden tag. Achte auf das Verb im Satz.</p>`,
+      tasks: [
+        { t: "choice", who: Y, q: "Julia, the turkey was in the oven at four, ___?", opts: ["wasn't it", "was it", "didn't it", "isn't it"], a: "wasn't it", hint: "was (+) → wasn't it (–)." },
+        { t: "choice", who: Y, q: "Robert, you're the new neighbor, ___?", opts: ["aren't you", "are you", "don't you", "weren't you"], a: "aren't you", hint: "you're = you are (+) → aren't you." },
+        { t: "choice", who: Y, q: "Jacob, you can't cook a turkey, ___?", opts: ["can you", "can't you", "do you", "are you"], a: "can you", hint: "can't (–) → can you (+)." },
+        { t: "choice", who: Y, q: "Mark, the back door is open, ___?", opts: ["isn't it", "is it", "doesn't it", "wasn't it"], a: "isn't it", hint: "is (+) → isn't it (–)." },
+        { t: "choice", who: Y, q: "Grandma, the guests weren't in the kitchen, ___?", opts: ["were they", "weren't they", "did they", "are they"], a: "were they", hint: "weren't (–) → were they (+)." }
+      ] },
+    { label: "Part 3", title: "Strange answers", shuffle: true,
+      memo: `📌 Vollverb: Präsens → don't / doesn't (he, she, it) · Vergangenheit → didn't · negativer Satz → do / does / did`,
+      pista: `1. Steht ein Hilfsverb im Satz? Nein → do / does / did. 2. he / she / it im Präsens → does. Vergangenheit → did. 3. Positiver Satz → n't.`,
+      intro: `<p>Some answers are strange … Type the question tag. <b>He, she or it</b> in the tag? Look who the sentence is about!</p><p class="de">Tippe den tag ohne Fragezeichen, z. B. <i>doesn't she</i>.</p>`,
+      tasks: [
+        { t: "type", who: Y, q: "Jacob, you don't eat meat, ___?", a: ["do you"], tips: { "don't you": "Der Satz ist schon negativ (don't) → do you.", "are you": "eat ist ein Vollverb → do you." } },
+        { t: "type", who: Y, q: "Julia cooked the turkey herself, ___?", a: ["didn't she"], tips: { "doesn't she": "cooked = Vergangenheit → didn't she.", "did she": "Positiver Satz → negativer tag: didn't she.", "didn't he": "Julia → she." } },
+        { t: "type", who: Y, q: "Mark, you filmed the kitchen with your phone, ___?", a: ["didn't you"], tips: { "don't you": "filmed = Vergangenheit → didn't you.", "did you": "Positiver Satz → didn't you." } },
+        { t: "type", who: Y, q: "Robert, your dog Buster loves turkey, ___?", a: ["doesn't he", "doesn't it", "doesn't she"], tips: { "don't he": "Buster = he → doesn't he.", "isn't he": "loves ist ein Vollverb → doesn't he.", "does he": "Positiver Satz → doesn't he." } },
+        { t: "type", who: Y, q: "Grandma, you didn't open the back door, ___?", a: ["did you"], tips: { "didn't you": "Der Satz ist schon negativ → did you.", "do you": "didn't = Vergangenheit → did you." } }
+      ] },
+    { label: "Final", title: "Mark's video", go: "▶️ Watch the video",
+      memo: `📌 + Satz → – tag · – Satz → + tag · Vollverb → do / does / did`,
+      intro: `<div class="who"><div class="face">👨🏾</div><div><b class="n">Mark</b>Wait! I was making a video of today … Look at this! 📱 A small brown dog walks into the kitchen through the back door – and walks out with the turkey!</div></div>`,
+      tasks: [
+        { t: "choice", who: Y, q: "So Robert's dog Buster took the turkey, ___?", opts: ["didn't he", "doesn't he", "did he", "wasn't he"], a: "didn't he", hint: "took = Vergangenheit, positiv → didn't he." },
+        { t: "type", who: RO, q: "Oh no! I'm so sorry. But Buster isn't a bad dog, ___?", a: ["is he", "is it"], tips: { "isn't he": "isn't (–) → is he (+)." } }
+      ] }
+  ],
+  scene: (S, G) => {
+    const total = S.done ? S.total : S.solved, found = Math.min(4, Math.floor(total / S.total * 4 + (S.done ? 1 : 0)));
+    const dogIn = S.done || S.stage >= 3;
+    return `<div class="room"><div class="win"></div><div class="sign">🍂 HAPPY THANKSGIVING 🍂</div>
+      <div class="guests">👵🏾 👨🏾 👩🏾 🧑🏾 👴🏿</div>
+      <div class="table">🥧 <span class="platter ${S.done ? "" : "gone"}">${S.done ? "🍕" : "🦃"}</span> 🌽</div>
+      <div class="dog ${dogIn ? "" : "hide"}">🐕</div><div class="me">${E8.myAvatar()}</div></div>
+      <div class="stat2"><span class="clues">${CLUE.map((c, i) => `<span class="${i < found ? "" : "e"}">${c}</span>`).join("")}</span><span>${S.done ? "🐕 Mystery solved!" : "Clues: " + Math.round(total / S.total * 100) + " %"}</span></div>`;
+  },
+  outro: `<div style="font-size:60px">🐕🦃🎉</div><h1>Mystery solved!</h1>
+    <div class="who" style="text-align:left"><div class="face">👵🏾</div><div><b class="n">Grandma Brenda</b>We found the turkey in the garden – and Buster has eaten half of it. 🙈 So tonight we're having pizza! And Jacob is happy anyway, isn't he? He's a vegetarian! 😄 Happy Thanksgiving!</div></div>`
+});
+</script>
+</body>
+</html>
