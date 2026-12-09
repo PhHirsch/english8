@@ -187,7 +187,7 @@
 <script src="bosses.js?v=10"></script>
 <script src="covers.js?v=12"></script>
 <script src="vocab-u2.js?v=10"></script><script src="vocab-u3.js?v=1"></script>
-<script src="cards.js?v=2"></script>
+<script src="cards.js?v=3"></script>
 <script>
 /* ===== Seiten-Einstellungen (für jede Klasse anpassen) ===== */
 const SITE = { title: "ENGLISH 8", sub: "ENGLISH 8 · E-KURS" };
@@ -215,6 +215,7 @@ if (Object.values(VOCAB).some(u => u.sections && u.sections.length)) {
   ALL.push({id:"daily", href:"boss.html?id=daily", topic:"Daily Challenge", name:"Boss of the Day", info:"10 random words from all units – a new boss every day. Up to 15 coins, once a day!", art:COVERS.daily, accent:"#e0533a", color:"linear-gradient(135deg,#7a1e3a,#e0533a)", shelf:"daily"});
   ALL.push({id:"review", href:"boss.html?id=review", topic:"Mistake box", name:"The Mistake Monster", info:"A boss made of the words you got wrong. Get them right and they leave your box! Coins once a day.", art:COVERS.review||"", accent:"#3fae5a", color:"linear-gradient(135deg,#1e4a24,#3fae5a)", shelf:"daily", only:() => { const s = state(); return !!(s && s.review && s.review.length); }});
   if (new Date() <= new Date(2027,0,10,23,59)) ALL.push({id:"advent", href:"advent.html", topic:"Christmas · 1–24 Dec", name:"Advent Calendar", info: new Date() < new Date(2026,11,1) ? "Coming soon! From 1 December: one door every day with Christmas traditions from the UK and the USA. Special prizes for 10, 20 and 24 doors!" : "A new door every day: Christmas traditions from the UK and the USA. Special prizes for 10, 20 and 24 doors!", art:COVERS.advent||"", accent:"#e63946", color:"linear-gradient(135deg,#0f3a2a,#c8312b)", shelf:"daily", isNew:true});
+  if (new Date() >= new Date(2026,11,18) && new Date() <= new Date(2027,0,10,23,59)) ALL.push({id:"christmas-escape", href:"christmas-escape.html", topic:"Christmas Escape · Units 1–3", name:"Operation Snow Globe", info:"A grumpy gremlin has locked Santa's Present Computer! Find six snow globes on your road trip and save Christmas.", art:"", accent:"#e8363c", color:"linear-gradient(135deg,#0c3a2a,#e8363c)", shelf:"daily", isNew:true});
   ALL.push({id:"verbs", href:"verbs.html", topic:"Arcade · irregular verbs", name:"Verb Blaster", info:"go – went – gone! Type the forms as fast as you can. Faster and faster – how many points can you get with 3 lives?", art:COVERS.verbs||"", accent:"#ff3bd4", color:"linear-gradient(135deg,#1a0838,#ff3bd4)", shelf:"daily"});
   ALL.push({id:"series", href:"series.html", topic:"Series · reading", name:"Exchange Year", info:"Lena from Höxter spends a year in Ohio. Read the episodes and find out the secret. A new episode comes out when your teacher releases it!", art:COVERS.series||"", accent:"#ffb02e", color:"linear-gradient(135deg,#0a2240,#2a6ab0)", shelf:"daily"});
   SHELVES.push({key:"daily", title:"Today"});

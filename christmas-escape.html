@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Operation Snow Globe · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#123a2e 0%,#04120c 70%);--panel:#0c2219;--txt:#f2fff8;--muted:#a9d6c0;--line:#1d4a38;--btn:#123428;--accent:#e8363c;--accentTxt:#fff;--accent2:#ffd36a;--bubble:#143a2c;--input:#071a12;--ok:#7be59a;--bad:#ff8a8a}
+  .night{position:relative;height:180px;background:linear-gradient(180deg,#061630 0%,#123a6a 70%,#e8f2ff 70%,#cfe0f2 100%);overflow:hidden}
+  .flake{position:absolute;top:-10px;color:#fff;opacity:.85;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(200px) translateX(20px)}}
+  .sky{position:absolute;left:0;right:0;bottom:54px;height:60px;display:flex;align-items:flex-end;justify-content:center;gap:3px;opacity:.9}
+  .sky i{display:block;width:18px;background:#0a1a32;border-radius:2px 2px 0 0}
+  .sign{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#0c2219;color:#ffd36a;font-weight:800;padding:3px 14px;border-radius:10px;font-size:14px;letter-spacing:.08em;white-space:nowrap;border:1px solid #ffd36a66}
+  .globes{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:8px}
+  .globe{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffffcc,#9fd0ff55 60%,#4a7ab066);border:2px solid #ffffffaa;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#e8363c;text-shadow:0 1px 0 #fff}
+  .globe.e{color:transparent;filter:grayscale(.7);opacity:.55}
+  .globe.new{animation:pop .6s}
+  .gremlin{position:absolute;left:14px;bottom:50px;font-size:46px;transition:all .6s}
+  .gremlin.gone{transform:translateY(-140px) rotate(-30deg);opacity:0}
+  .sleigh{position:absolute;top:34px;font-size:30px;left:-60px;animation:fly 9s linear infinite}
+  @keyframes fly{to{left:110%}}
+  .me{position:absolute;right:14px;bottom:54px;width:62px;height:62px;border-radius:50%;overflow:hidden;border:3px solid #e8363c;background:#fff}
+  .stat2{display:flex;justify-content:space-between;padding:7px 12px;font-size:14px;color:var(--muted)}
+  .codebox{font-family:ui-monospace,Menlo,monospace;font-size:34px;letter-spacing:.3em;text-align:center;background:var(--input);border:2px dashed var(--accent2);border-radius:12px;padding:8px;margin:10px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=13"></script>
+<script src="engine.js?v=2"></script>
+<script>
+const K = (f, n) => ({face: f, name: n}), Y = {av: true, name: "You"};
+const GUS = K("👺", "Gus the Grumpy Gremlin"), EL = K("🧝", "Elf Ellie"), SA = K("🎅", "Santa");
+const DIG = [2, 5, 1, 2, 1, 8];
+const ROOMS = ["🗽 New York", "🚢 Ellis Island", "🏫 Kansas", "☕ Ohio diner", "🦃 Boston", "🎄 Christmas market"];
+const globeNote = (i) => `<div class="who"><div class="face">🔮</div><div><b class="n">Snow globe ${i + 1} of 6</b>You found a snow globe! Inside it there is a number: <b style="font-size:26px;color:var(--accent2)">${DIG[i]}</b><br><span class="de">Merk dir die Zahl – sie ist auch oben im Bild.</span></div></div>`;
+JUEGO.start({
+  id: "christmas-escape", key: "e8-christmas-escape", icon: "🎄", topic: "Christmas Escape · Units 1–3", title: "Operation Snow Globe", time: "about 60 minutes",
+  intro: `<div class="who"><div class="face">🧝</div><div><b class="n">Elf Ellie, North Pole</b>Help! Help! 😱 Gus the Grumpy Gremlin has hacked our <b>Present Computer</b>. Now it is locked – and without it, Santa can't deliver a single present on 24 December!</div></div>
+    <div class="who"><div class="face">👺</div><div><b class="n">Gus the Grumpy Gremlin</b>Ha ha! I hate Christmas! I hid the <b>6-digit code</b> in six <b>snow globes</b> – all along your road trip through the USA. You'll never find them, will you? 😈</div></div>
+    <p>Take Santa's spare sleigh and travel through New York, the Midwest and the Northeast. In every place you solve English tasks. Then you get a snow globe with one number of the code.</p>
+    <p class="de">Ein Kobold hat den Geschenke-Computer am Nordpol gesperrt. Der 6-stellige Code ist in sechs Schneekugeln versteckt. In jeder Station löst du Aufgaben aus Unit 1–3 und Weihnachtsfragen – dann bekommst du eine Ziffer. Falsche Aufgaben kommen später noch einmal. Am Tisch dürft ihr euch gegenseitig helfen!</p>`,
+  goLabel: "🛷 Start the sleigh!",
+  rulesLabel: "Grammar help",
+  rules: `<h2>Grammar help</h2>
+    <div class="rule"><b>Simple past</b> (gestern, last year, … ago): regelmäßig <b>-ed</b> (visited) · unregelmäßig: go – <b>went</b>, see – <b>saw</b>, take – <b>took</b>, buy – <b>bought</b>, fly – <b>flew</b> · Frage/Verneinung: <b>did</b> / <b>didn't</b> + Grundform</div>
+    <div class="rule"><b>Past perfect</b> = <b>had</b> + 3. Form (had seen, had left) → was <b>noch früher</b> passiert war</div>
+    <div class="rule"><b>Ersatzformen:</b> must → <b>had to</b> / <b>will have to</b> · can → <b>was able to</b> · may → <b>was allowed to</b> · mustn't = nicht dürfen · don't have to = nicht müssen</div>
+    <div class="rule"><b>If-clause I:</b> If + simple present, … will + Grundform (If it <b>snows</b>, we <b>will</b> build a snowman.)</div>
+    <div class="rule"><b>one / ones:</b> statt ein Nomen zu wiederholen – Einzahl <b>one</b>, Mehrzahl <b>ones</b></div>
+    <div class="rule"><b>Question tags:</b> + Satz → – tag (It's cold, <b>isn't it</b>?) · – Satz → + tag · Vollverb → do / does / did</div>`,
+  stages: [
+    { label: "Room 1 · 🗽 New York", title: "Times Square", go: "Let's go!",
+      memo: `📌 Simple past: go – went · see – saw · take – took · buy – bought · fly – flew · Frage/Verneinung mit did / didn't + Grundform`,
+      intro: `<div class="who"><div class="face">👺</div><div><b class="n">Gus</b>The first snow globe is in New York. But my New York postcard is full of mistakes. Fix my verbs – if you can! 😈</div></div><p class="de">Unit 1 · simple past</p>`,
+      tasks: [
+        { t: "choice", who: GUS, q: "Yesterday I ___ to the top of One World Trade Center.", opts: ["went", "goed", "gone", "go"], a: "went", hint: "go – went – gone. Simple past → went." },
+        { t: "type", who: GUS, task: "see", q: "Last night I ___ the big Christmas tree at Rockefeller Center.", a: ["saw"], tips: { seed: "see ist unregelmäßig: saw.", seen: "seen ist die 3. Form. Simple past → saw." } },
+        { t: "type", who: GUS, task: "take", q: "Then I ___ the ferry to the Statue of Liberty.", a: ["took"], tips: { taked: "take ist unregelmäßig: took.", taken: "taken ist die 3. Form → took." } },
+        { t: "type", who: GUS, task: "buy", q: "I ___ a hot dog in Central Park.", a: ["bought"], tips: { buyed: "buy ist unregelmäßig: bought.", brought: "brought kommt von bring. buy → bought." } },
+        { t: "choice", who: Y, q: "___ you ___ ice skating in New York, Gus?", opts: ["Did … go", "Did … went", "Do … went", "Were … go"], a: "Did … go", hint: "Frage im simple past: Did + Grundform (go)." },
+        { t: "type", who: GUS, task: "not / have", q: "I ___ time for the Empire State Building.", a: ["didn't have", "did not have"], tips: { "didn't had": "Nach didn't steht die Grundform: didn't have.", "hadn't": "Verneinung im simple past: didn't have." } },
+        { t: "error", who: GUS, words: ["Santa", "flyed", "over", "the", "Brooklyn", "Bridge."], bad: 1, fix: "flew", opts: ["flew", "flown", "fly"], hint: "fly – flew – flown. Simple past → flew." }
+      ] },
+    { label: "Room 2 · 🚢 Ellis Island", title: "The old immigration station",
+      memo: `📌 Past perfect = had + 3. Form (had seen, had left) – für das, was noch früher passiert war`,
+      intro: `${globeNote(0)}<div class="who"><div class="face">🧝</div><div><b class="n">Elf Ellie</b>Great! Now take the ferry to Ellis Island. Millions of immigrants arrived here. The second snow globe is in the old museum. The task cards are about the past perfect.</div></div><p class="de">Unit 1 · past perfect</p>`,
+      tasks: [
+        { t: "choice", q: "When the ship arrived in New York, the family ___ at sea for twelve days.", opts: ["had been", "has been", "is being", "will be"], a: "had been", hint: "Was davor passiert ist: had + 3. Form → had been." },
+        { t: "type", task: "pass", q: "After they ___ the medical check, they took the ferry to Manhattan.", a: ["had passed"], tips: { passed: "Die frühere Handlung steht im past perfect: had passed.", "have passed": "had, nicht have: had passed." } },
+        { t: "type", task: "never / see", q: "Anna was nervous because she ___ a skyscraper before.", a: ["had never seen"], tips: { "never saw": "past perfect: had never seen.", "had never saw": "had + 3. Form: seen." } },
+        { t: "choice", q: "„When we got to the harbor, the ship had left.“ – What happened <b>first</b>?", keep: true, opts: ["The ship left.", "We got to the harbor."], a: "The ship left.", hint: "had left = past perfect = das ist zuerst passiert." },
+        { t: "type", task: "already / go", q: "When I arrived at the museum, my class ___ inside.", a: ["had already gone"], tips: { "already went": "past perfect: had already gone.", "had already went": "3. Form von go: gone." } },
+        { t: "order", task: "Put the words in order:", taskDe: "Nachdem die Elfen den Schlitten repariert hatten, flog Santa nach Hause.", words: ["After", "the", "elves", "had", "fixed", "the", "sleigh,", "Santa", "flew", "home."], a: ["After the elves had fixed the sleigh, Santa flew home.", "Santa flew home after the elves had fixed the sleigh."] }
+      ] },
+    { label: "Room 3 · 🏫 Kansas", title: "Westwood High School",
+      memo: `📌 must → had to / will have to · can → was able to · may → was allowed to · mustn't = nicht dürfen · don't have to = nicht müssen`,
+      intro: `${globeNote(1)}<div class="who"><div class="face">👺</div><div><b class="n">Gus</b>Grr! Now fly to Kansas. Snow globe 3 is in a locker at Westwood High. But the school rules are very strict! 😈</div></div><p class="de">Unit 2 · modal auxiliaries and their substitutes</p>`,
+      tasks: [
+        { t: "choice", q: "Yesterday we ___ wear our school uniform – it was Christmas sweater day! 🧥", opts: ["didn't have to", "mustn't", "couldn't to", "haven't to"], a: "didn't have to", hint: "nicht müssen in der Vergangenheit → didn't have to." },
+        { t: "choice", q: "Last year we ___ to use our phones in class.", opts: ["weren't allowed", "didn't can", "mustn't", "couldn't"], a: "weren't allowed", hint: "nicht dürfen in der Vergangenheit → weren't allowed to." },
+        { t: "type", task: "müssen – will-future", q: "Tomorrow I ___ get up at six for the field trip.", a: ["will have to", "'ll have to"], tips: { "will must": "must hat kein Futur → will have to.", "must": "Futur: will have to." } },
+        { t: "type", task: "können – simple past", q: "When I was five, I ___ read.", a: ["was able to", "could"], tips: { "can": "Vergangenheit: was able to / could.", "was able": "was able to – das to nicht vergessen." } },
+        { t: "choice", q: "Sign in the library: You ___ eat or drink here!", opts: ["mustn't", "don't have to", "didn't have to"], a: "mustn't", hint: "mustn't = nicht dürfen (verboten)." },
+        { t: "choice", q: "The locker code is easy. You ___ be a genius to open it. 😉", opts: ["don't have to", "mustn't", "weren't allowed to"], a: "don't have to", hint: "don't have to = nicht müssen." }
+      ] },
+    { label: "Room 4 · ☕ Ohio diner", title: "A Christmas job",
+      memo: `📌 If + simple present, … will + Grundform · one (Einzahl) / ones (Mehrzahl)`,
+      intro: `${globeNote(2)}<div class="who"><div class="face">🧝</div><div><b class="n">Elf Ellie</b>You found it! Snow globe 4 is in a diner in Ohio. The owner needs a student job helper today. Help her – and she will give you the globe!</div></div><p class="de">Unit 2 · if-clauses type I · one / ones · words</p>`,
+      tasks: [
+        { t: "choice", who: K("👩🏼‍🍳", "Mrs Miller, diner owner"), q: "If it ___ tonight, we will have lots of guests.", opts: ["snows", "will snow", "snowed", "snow"], a: "snows", hint: "If-Satz: simple present → snows (he/she/it: -s)." },
+        { t: "type", who: K("👩🏼‍🍳", "Mrs Miller, diner owner"), task: "give", q: "If you help me today, I ___ you a free hot chocolate.", a: ["will give", "'ll give"], tips: { give: "Hauptsatz: will + Grundform → will give.", gives: "Hauptsatz: will give." } },
+        { t: "type", who: K("👩🏼‍🍳", "Mrs Miller, diner owner"), task: "be", q: "If the customers ___ happy, they will give big tips.", a: ["are"], tips: { "will be": "Im if-Satz steht kein will: are.", is: "the customers = they → are." } },
+        { t: "choice", who: K("🧔🏻", "A customer"), q: "I don't want the red Christmas mug. Can I have the green ___?", opts: ["one", "ones"], a: "one", hint: "ein Becher (Einzahl) → one." },
+        { t: "choice", who: K("👧🏽", "A girl"), q: "These cookies are burnt. Can I have the fresh ___?", opts: ["one", "ones"], a: "ones", hint: "cookies (Mehrzahl) → ones." },
+        { t: "error", who: K("👩🏼‍🍳", "Mrs Miller, diner owner"), words: ["If", "Santa", "come", "late,", "the", "kids", "will", "be", "sad."], bad: 2, fix: "comes", opts: ["comes", "will come", "came"], hint: "If-Satz: simple present, Santa = he → comes." },
+        { t: "choice", q: "You earn money for your work. Your boss pays you – maybe $10 ___ hour.", opts: ["per", "for", "by"], a: "per", hint: "per = pro (Unit 2: per)." }
+      ] },
+    { label: "Room 5 · 🦃 Boston", title: "At the Millers' house",
+      memo: `📌 Question tags: + Satz → – tag · – Satz → + tag · Vollverb → do / does / did · Fragen: Do / Does / Did / Will …? · Who ate …? (Wer? → kein do)`,
+      intro: `${globeNote(3)}<div class="who"><div class="face">👵🏾</div><div><b class="n">Grandma Brenda, Boston</b>Oh, hello! You're the young detective from Thanksgiving, aren't you? Snow globe 5 is under our Christmas tree. Come in and have a seat – but first, let's have a little chat! ☕</div></div><p class="de">Unit 3 · small talk · questions · question tags · words</p>`,
+      tasks: [
+        { t: "choice", who: K("👵🏾", "Grandma Brenda"), q: "How's it going?", opts: ["Fine, thanks. And you?", "It's going by bus.", "I'm going to Boston."], a: "Fine, thanks. And you?", hint: "How's it going? = Wie läuft's? → Fine, thanks." },
+        { t: "choice", who: Y, q: "It's freezing in Boston today, ___?", opts: ["isn't it", "is it", "doesn't it"], a: "isn't it", hint: "is (+) → isn't it (–)." },
+        { t: "type", who: K("👵🏾", "Grandma Brenda"), q: "You didn't get stuck in the snow, ___?", a: ["did you"], tips: { "didn't you": "Der Satz ist negativ → did you." } },
+        { t: "type", who: Y, q: "Grandma, you live in Miami, ___?", a: ["don't you"], tips: { "doesn't you": "you → don't you.", "aren't you": "live ist ein Vollverb → don't you." } },
+        { t: "type", who: Y, q: "___ you visit Boston again next Christmas? – Yes, I will.", a: ["will"], tips: { "do": "next Christmas = Zukunft → Will …?", "did": "next Christmas = Zukunft → Will …?" } },
+        { t: "choice", who: Y, q: "Who ___ the turkey at Thanksgiving? – Buster, the dog! 🐕", opts: ["ate", "did eat", "did ate"], a: "ate", hint: "Frage nach dem Subjekt (Wer?) → kein did: Who ate …?" },
+        { t: "type", who: K("👵🏾", "Grandma Brenda"), q: "A daredevil went over Niagara Falls in a big wooden ___. 🛢️", a: ["barrel"], tips: { barrell: "Schreibung: barrel." } },
+        { t: "choice", who: K("👵🏾", "Grandma Brenda"), q: "Every year the President ___ a turkey – so it can live on a farm.", opts: ["pardons", "cooks", "signs"], a: "pardons", hint: "to pardon = begnadigen." }
+      ] },
+    { label: "Room 6 · 🎄 Christmas market", title: "Christmas in the UK and the USA",
+      memo: `📌 Tipp: Denk an die Türchen im Adventskalender der Hirsch Games! 🗓️`,
+      intro: `${globeNote(4)}<div class="who"><div class="face">👺</div><div><b class="n">Gus</b>NOOO! Only one snow globe left. It's at the Christmas market. But you know nothing about Christmas, do you? 😈</div></div><p class="de">Weihnachtsbräuche in Großbritannien und den USA</p>`,
+      tasks: [
+        { t: "choice", q: "When does the Christmas season start in the USA?", opts: ["after Thanksgiving", "in October", "on 24 December"], a: "after Thanksgiving", hint: "Die Weihnachtszeit beginnt nach Thanksgiving." },
+        { t: "choice", q: "Where is the famous big Christmas tree in New York?", opts: ["at Rockefeller Center", "on Ellis Island", "in Times Square subway station"], a: "at Rockefeller Center", hint: "Der große Baum steht am Rockefeller Center." },
+        { t: "choice", q: "In the UK, many people call Santa ___.", opts: ["Father Christmas", "Uncle Snow", "Mr Present"], a: "Father Christmas", hint: "In Großbritannien: Father Christmas." },
+        { t: "choice", q: "On Christmas Eve, American children put out ___ for Santa.", opts: ["milk and cookies", "tea and cake", "pizza"], a: "milk and cookies", hint: "Milch und Kekse für Santa." },
+        { t: "choice", q: "Where do children hang their stockings?", opts: ["by the fireplace", "in the garden", "on the car"], a: "by the fireplace", hint: "Am Kamin (fireplace)." },
+        { t: "choice", q: "What is inside a Christmas cracker?", opts: ["a toy, a paper crown and a joke", "a mince pie", "money"], a: "a toy, a paper crown and a joke", hint: "Ein kleines Spielzeug, eine Papierkrone und ein schlechter Witz." },
+        { t: "choice", q: "If two people meet under the ___, they kiss. 😘", opts: ["mistletoe", "Christmas tree", "stocking"], a: "mistletoe", hint: "mistletoe = Mistelzweig." },
+        { t: "choice", q: "Boxing Day is on ___.", opts: ["26 December", "24 December", "1 January"], a: "26 December", hint: "Boxing Day = 26. Dezember." }
+      ] },
+    { label: "Final · 🖥️ North Pole", title: "Unlock the Present Computer", go: "🔓 Enter the code",
+      memo: `📌 Der Code: die Zahlen aus den Schneekugeln 1–6, der Reihe nach.`,
+      intro: `${globeNote(5)}<div class="who"><div class="face">🧝</div><div><b class="n">Elf Ellie</b>YOU HAVE ALL SIX! 🎉 Quick, fly back to the North Pole. Type the code into the Present Computer – the numbers from snow globes 1 to 6, in the right order!</div></div><div class="codebox">${DIG.join("")}</div><p class="de">Tippe die sechs Ziffern ohne Leerzeichen.</p>`,
+      tasks: [
+        { t: "type", task: "Code", q: "🖥️ PRESENT COMPUTER – ENTER CODE: ___", ph: "______", a: [DIG.join(""), DIG.join(" ")], tips: {}, hint: "Die Ziffern aus den Schneekugeln 1–6 der Reihe nach." },
+        { t: "order", who: SA, task: "Santa's message – put the words in order:", taskDe: "Frohe Weihnachten und ein gutes neues Jahr!", words: ["Merry", "Christmas", "and", "a", "Happy", "New", "Year!"], a: ["Merry Christmas and a Happy New Year!"] }
+      ] }
+  ],
+  scene: (S, G) => {
+    const got = S.done ? 6 : Math.min(6, S.stage);
+    const fl = Array.from({ length: 14 }, (_, i) => `<span class="flake" style="left:${(i * 7.3) % 100}%;animation-duration:${4 + (i % 5)}s;animation-delay:-${i * .6}s;font-size:${10 + (i % 3) * 4}px">❄</span>`).join("");
+    const sky = [40, 26, 52, 34, 60, 22, 46, 30, 56, 38, 28, 50].map(h => `<i style="height:${h}px"></i>`).join("");
+    return `<div class="night">${fl}<div class="sign">🎄 ${S.done ? "NORTH POLE · UNLOCKED" : ROOMS[Math.min(S.stage, 5)]} 🎄</div><div class="sleigh">🛷🦌🦌</div><div class="sky">${sky}</div>
+      <div class="gremlin ${S.done ? "gone" : ""}">👺</div><div class="me">${E8.myAvatar()}</div>
+      <div class="globes">${DIG.map((d, i) => `<div class="globe ${i < got ? (i === got - 1 ? "new" : "") : "e"}">${i < got ? d : "?"}</div>`).join("")}</div></div>
+      <div class="stat2"><span>🔮 Snow globes: ${got} / 6</span><span>${S.done ? "🎁 Christmas is saved!" : "Progress: " + Math.round((S.done ? S.total : S.solved) / S.total * 100) + " %"}</span></div>`;
+  },
+  outro: `<div style="font-size:60px">🎅🎁🎉</div><h1>Christmas is saved!</h1>
+    <div class="who" style="text-align:left"><div class="face">🎅</div><div><b class="n">Santa</b>Ho ho ho! The Present Computer is working again. Thanks to you, every child will get their presents. And Gus? He's helping the elves in the kitchen now – he can't be grumpy with a cup of hot chocolate, can he? ☕ Merry Christmas!</div></div>
+    <p class="de">Schon fertig? Spiel im 🔥 Hard mode, öffne die Türchen im Adventskalender oder kämpf gegen den Boss of the Day!</p>`
+});
+</script>
+</body>
+</html>
