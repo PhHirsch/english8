@@ -9,7 +9,7 @@
   const HTABS = [["Building", ["wall", "wcolor", "window", "door"]], ["Roof", ["roof", "rcolor", "roofx"]], ["Garden", ["yard", "fence"]], ["Ground", ["ground"]]];
   const HSLOTNAME = { ground: "Ground", wall: "Walls", wcolor: "Wall colour", roof: "Roof", rcolor: "Roof colour", window: "Windows", door: "Door", roofx: "On the roof", fence: "Fence", yard: "Garden" };
   const byId = {}; HCAT.forEach(i => byId[i.id] = i);
-  const fam = s => s.indexOf("yard") === 0 ? "yard" : s;
+  const fam = s => s.indexOf("yard") === 0 ? "yard" : s.indexOf("roofx") === 0 ? "roofx" : s;
 
   function hclean(h) {
     const r = Object.assign({}, HDEFAULT);
@@ -384,7 +384,7 @@
     if (pl.parts) {
       const m = pl.parts[0];
       s += building(m, h);
-      s += roofExtra(it("roofx").kind, roof(m, h, { info: true }));
+      { const RI = roof(m, h, { info: true }); s += roofExtra(it("roofx").kind, RI); if (it("roofx2") && it("roofx2").kind && h.roofx2 !== h.roofx) s += roofExtra(it("roofx2").kind, RI); }
       if (pl.parts[1]) { const w = Object.assign({}, pl.parts[1]); s += building(w, h); }
       if (pl.porch) { const x = doorX - 1.1, y = m.y + m.dy; s += blk(x, y, 0, 2.2, 1.2, .15, "#d6d2c8") + blk(x + .05, y + 1.0, .15, .14, .14, 2.3, "#f4f4f2") + blk(x + 2.0, y + 1.0, .15, .14, .14, 2.3, "#f4f4f2") + blk(x - .1, y, 2.45, 2.4, 1.3, .18, sh(it("rcolor").color, 1)); }
       if (pl.tower) s += tower(pl.tower[0], pl.tower[1], pl.tower[2], pl.tower[3], h);
@@ -392,12 +392,18 @@
     if (yards.indexOf("yard4") >= 0 && pl.parts && pl.parts[1]) s += yard(it("yard4").kind, ANCHOR.yard4[0], ANCHOR.yard4[1]);
     ["yard5", "yard1", "yard3", "yard2", "yard6"].sort((a, b) => (ANCHOR[a][0] + ANCHOR[a][1]) - (ANCHOR[b][0] + ANCHOR[b][1])).forEach(k => { if (yards.indexOf(k) >= 0) s += yard(it(k).kind, ANCHOR[k][0], ANCHOR[k][1]); });
     s += F.front;
-    // Namensschild mit Avatar
+    // Mini-Figur mit Avatar-Kopf (steht neben dem Weg vor der Tür)
     if (opts.avatar || opts.nr) {
-      const p = P(doorX + 1.3, N - .55, 0);
-      s += `<g transform="translate(${f1(p[0])} ${f1(p[1])})"><line x1="0" y1="0" x2="0" y2="-26" stroke="#6b4226" stroke-width="3"/>` +
-        (opts.avatar ? `<circle cx="0" cy="-44" r="19" fill="#fff"/><svg x="-17" y="-61" width="34" height="34" viewBox="0 0 200 200"><clipPath id="nc${opts.uid || 0}"><circle cx="100" cy="100" r="100"/></clipPath><g clip-path="url(#nc${opts.uid || 0})">${opts.avatar.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "")}</g></svg>` : "") +
-        (opts.nr ? `<rect x="-17" y="-28" width="34" height="13" rx="3" fill="#2a1a10"/><text x="0" y="-18" font-size="10" font-weight="800" font-family="Arial" fill="#ffd23a" text-anchor="middle">#${opts.nr}</text>` : "") + `</g>`;
+      const eq = opts.eq || {}, cat = (window.E8 && E8.CATALOG) || [], col = id => { const x = cat.find ? cat.find(c => c.id === id) : null; return x && x.color; };
+      const shirt = col(eq.top) || "#3a6aa8", skin = col(eq.skin) || "#d9a177", uid = opts.uid || 0;
+      const p = P(doorX + .85, (main ? main.y + main.dy : 4.6) + 1.15, 0);
+      s += `<g transform="translate(${f1(p[0])} ${f1(p[1])})"><ellipse cx="0" cy="0" rx="9" ry="3.5" fill="#000" opacity=".22"/>` +
+        `<rect x="-5.5" y="-16" width="4.6" height="15" rx="2" fill="#2f4a7a"/><rect x=".9" y="-16" width="4.6" height="15" rx="2" fill="#26406c"/><ellipse cx="-3.2" cy="-1" rx="3.6" ry="2" fill="#222"/><ellipse cx="3.2" cy="-1" rx="3.6" ry="2" fill="#222"/>` +
+        `<path d="M-8 -15 L-8 -30 Q-8 -35 -3 -35 L3 -35 Q8 -35 8 -30 L8 -15 Z" fill="${shirt}" stroke="#0003" stroke-width=".8"/>` +
+        `<path d="M-8 -31 L-12 -19" stroke="${shirt}" stroke-width="4" stroke-linecap="round"/><circle cx="-12" cy="-18" r="2.2" fill="${skin}"/>` +
+        `<g><animateTransform attributeName="transform" type="rotate" values="0 8 -31;-25 8 -31;0 8 -31" dur="1.6s" repeatCount="indefinite"/><path d="M8 -31 L14 -42" stroke="${shirt}" stroke-width="4" stroke-linecap="round"/><circle cx="14.5" cy="-43.5" r="2.4" fill="${skin}"/></g>` +
+        (opts.avatar ? `<svg x="-14" y="-61" width="28" height="28" viewBox="36 4 128 128"><clipPath id="nc${uid}"><circle cx="100" cy="76" r="62"/></clipPath><g clip-path="url(#nc${uid})">${opts.avatar.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "")}</g></svg>` : "") +
+        (opts.nr ? `<rect x="-11" y="-73" width="22" height="11" rx="3" fill="#2a1a10" opacity=".85"/><text x="0" y="-64.5" font-size="8.5" font-weight="800" font-family="Arial" fill="#ffd23a" text-anchor="middle">#${opts.nr}</text>` : "") + `</g>`;
     }
     if (opts.inner) return s;
     return `<svg viewBox="-180 -170 360 390" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto">${s}</svg>`;
