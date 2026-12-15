@@ -72,8 +72,8 @@
 <body>
 <div class="wrap" id="app"></div>
 <div class="ov" id="ov"><div class="box" id="ovbox"></div></div>
-<script src="game.js?v=13"></script>
-<script src="house.js?v=13"></script>
+<script src="game.js?v=14"></script>
+<script src="house.js?v=14"></script>
 <script>
 const $ = id => document.getElementById(id);
 const H = window.HOUSE;
@@ -129,7 +129,7 @@ function build(msg, ok) {
   tabDef[1].forEach(slot => {
     html += `<h4>${H.SLOTNAME[slot].toUpperCase()}</h4>`;
     if (slot === "yard") {
-      html += `<div class="spots">${["yard1", "yard2", "yard3", "yard4"].map((k, i) => { const open = H.yardOpen(k, stage()); return `<button data-spot="${k}" class="${SPOT === k ? "on" : ""}" ${open ? "" : "disabled"}>${open ? "Spot " + (i + 1) : "🔒 " + H.STAGE_NAMES[H.YARD_STAGE[k]]}</button>`; }).join("")}</div>`;
+      html += `<div class="spots">${["yard1", "yard2", "yard3", "yard4", "yard5", "yard6"].map((k, i) => { const open = H.yardOpen(k, stage()); return `<button data-spot="${k}" class="${SPOT === k ? "on" : ""}" ${open ? "" : "disabled"}>${open ? "Spot " + (i + 1) : "🔒 " + H.STAGE_NAMES[H.YARD_STAGE[k]]}</button>`; }).join("")}</div>`;
       if (!H.yardOpen(SPOT, stage())) { html += `<p class="de">Collect more stars to open garden spots. – Sammle mehr Sterne für Gartenplätze.</p>`; return; }
     }
     const items = H.CATALOG.filter(i => i.slot === slot && E8.available(i) && (!i.months || E8.inSeason(i) || owns(i.id)));

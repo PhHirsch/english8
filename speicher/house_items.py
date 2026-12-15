@@ -10,6 +10,7 @@ add("g-weser", "ground", "Weser riverside", 150, kind="weser", color="#73b052")
 add("g-beach", "ground", "Beach", 200, kind="beach", color="#ecd79a")
 add("g-snow", "ground", "Snow", 120, kind="snow", color="#f4f8fc", months=[12, 1, 2])
 add("g-autumn", "ground", "Autumn leaves", 100, kind="autumn", color="#b8913f", months=[10, 11])
+add("g-garden", "ground", "Garden with paths", 120, kind="garden", color="#7fbf58")
 add("g-desert", "ground", "Desert", 180, kind="desert", color="#e2bd78")
 add("g-moon", "ground", "Moon surface 🌙", 700, lvl=5, kind="moon", color="#b9bcc6")
 add("g-candy", "ground", "Candy land 🍭", 800, lvl=6, kind="candy", color="#f7a8cf")
@@ -108,6 +109,7 @@ add("y-snowman", "yard", "Snowman ⛄", 100, kind="snowman", months=[12, 1, 2])
 add("y-pumpkins", "yard", "Pumpkins 🎃", 100, kind="pumpkins", months=[10, 11])
 add("y-eggs", "yard", "Easter eggs 🐣", 100, kind="eggs", months=[3, 4])
 add("y-gingerbread", "yard", "Life-size gingerbread house 🍪", 100, kind="gingerbread", adv=24)
+add("y-scarecrow", "yard", "Scarecrow", 120, kind="scarecrow")
 add("y-dino", "yard", "Dinosaur statue 🦖", 700, lvl=6, kind="dino")
 add("y-ufo", "yard", "Landed UFO 🛸", 1000, lvl=7, kind="ufo")
 add("y-rocket", "yard", "Rocket 🚀", 1500, lvl=9, stars=50, kind="rocket")
@@ -115,17 +117,18 @@ add("y-rocket", "yard", "Rocket 🚀", 1500, lvl=9, stars=50, kind="rocket")
 add("y-taxi", "yard", "Yellow cab (New York)", 300, unit=1, kind="taxi")
 add("y-liberty", "yard", "Mini Statue of Liberty", 400, unit=1, kind="liberty")
 add("y-schoolbus", "yard", "School bus", 350, unit=2, kind="schoolbus")
+add("y-niagara", "yard", "Mini Niagara Falls (with barrel!)", 450, unit=3, kind="niagara")
 add("y-amish", "yard", "Amish barn with buggy", 400, unit=3, kind="amish")
 add("y-ggbridge", "yard", "Mini Golden Gate Bridge", 500, unit=4, kind="ggbridge")
 add("y-walkstar", "yard", "Walk of Fame star", 300, unit=4, kind="walkstar")
 add("y-robot", "yard", "Silicon Valley robot", 450, unit=4, kind="robot")
 add("y-nascar", "yard", "NASCAR race car", 500, unit=5, kind="nascar")
 
-HSLOTS = ["ground", "wall", "wcolor", "roof", "rcolor", "window", "door", "roofx", "fence", "yard1", "yard2", "yard3", "yard4"]
+HSLOTS = ["ground", "wall", "wcolor", "roof", "rcolor", "window", "door", "roofx", "fence", "yard1", "yard2", "yard3", "yard4", "yard5", "yard6"]
 HDEFAULT = {"ground": "g-grass", "wall": "w-plaster", "wcolor": "wc-cream", "roof": "r-gable", "rcolor": "rc-red", "window": "win-classic",
-            "door": "d-wood", "roofx": "rx-none", "fence": "f-none", "yard1": "y-none", "yard2": "y-none", "yard3": "y-none", "yard4": "y-none"}
+            "door": "d-wood", "roofx": "rx-none", "fence": "f-none", "yard1": "y-none", "yard2": "y-none", "yard3": "y-none", "yard4": "y-none", "yard5": "y-none", "yard6": "y-none"}
 STAGES = [0, 5, 12, 20, 30, 45, 65]          # Sterne für Zelt, Hütte, Häuschen, Haus, großes Haus, Villa, Anwesen
-YARD_STAGE = {"yard1": 1, "yard2": 2, "yard3": 4, "yard4": 5}
+YARD_STAGE = {"yard1": 1, "yard2": 2, "yard3": 4, "yard4": 5, "yard5": 3, "yard6": 6}
 
 if __name__ == "__main__":
     ids = [h["id"] for h in H]; assert len(ids) == len(set(ids))
