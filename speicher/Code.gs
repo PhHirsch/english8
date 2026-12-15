@@ -167,7 +167,7 @@ function setPin(p, d) {
 }
 
 function owned(v) { return String(v[C.GEKAUFT] || "").split(",").map(s => s.trim()).filter(s => ITEMS[s] || HITEMS[s]); }
-function hfam(s) { return s.indexOf("yard") === 0 ? "yard" : s; }
+function hfam(s) { return s.indexOf("yard") === 0 ? "yard" : s.indexOf("roofx") === 0 ? "roofx" : s; }
 function houseOf(v) {
   let e = {};
   try { e = JSON.parse(v[C.HAUS] || "{}"); } catch (x) {}
