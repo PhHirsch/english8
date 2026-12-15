@@ -60,6 +60,7 @@
 <main id="app"></main>
 <script src="game.js?v=15"></script>
 <script src="bosses.js?v=6"></script>
+<script src="monster.js?v=1"></script>
 <script src="vocab-u2.js?v=5"></script><script src="vocab-u3.js?v=1"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -89,6 +90,7 @@ if (DAILY) {
   const all = SECTIONS.flatMap(s => s.words), seen = new Set(), pick = [];
   list.forEach(k => { const w = all.find(x => x[0] === k); if (w && !seen.has(k) && pick.length < 12) { seen.add(k); pick.push(w); } });
   SEC = { id: "review", title: "Your mistake box", pages: "words you got wrong before", boss: "slime", bossName: "The Mistake Monster", words: pick, pool: all, unit: "", part: "" };
+  if (window.MONSTER) { BOSSART.monster = MONSTER.svg(list.length, "rv"); SEC.boss = "monster"; }  /* Monster sieht mit jeder Stufe bedrohlicher aus */
 } else {
   SEC = SECTIONS.find(s => s.id === GAME) || SECTIONS[0];
   SEC.pool = SEC.words;

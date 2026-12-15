@@ -228,6 +228,7 @@
 
 <script src="game.js?v=15"></script>
 <script src="bosses.js?v=10"></script>
+<script src="monster.js?v=1"></script>
 <script src="covers.js?v=12"></script>
 <script src="vocab-u2.js?v=10"></script><script src="vocab-u3.js?v=1"></script>
 <script src="cards.js?v=3"></script>
@@ -372,7 +373,7 @@ function shelves(){
     const games = ALL.filter(g => g.shelf === sh.key && (!g.only || g.only()));
     return `<div class="shelf"><h3 class="D">${sh.title.toUpperCase()}${sh.sub?`<small>${sh.sub}</small>`:""}</h3><div class="strip">${games.map(g => {
       const n = starsOf(g.id);
-      return `<div class="card ${SEL&&SEL.id===g.id?"sel":""}" data-id="${g.id}" style="background:${g.color}">${g.isNew?`<span class="new">NEW</span>`:""}${isMaestro(g.id)?`<span class="crown" title="Flawless! – Ohne Fehler">👑</span>`:""}${starsOf(g.id+"-hard")?`<span class="hard" title="Hard mode">🔥</span>`:""}${g.id==="review"?`<span class="mbadge">${monster().n} · ${monster().label}</span>`:""}<div class="art">${g.art}</div>
+      return `<div class="card ${SEL&&SEL.id===g.id?"sel":""}" data-id="${g.id}" style="background:${g.color}">${g.isNew?`<span class="new">NEW</span>`:""}${isMaestro(g.id)?`<span class="crown" title="Flawless! – Ohne Fehler">👑</span>`:""}${starsOf(g.id+"-hard")?`<span class="hard" title="Hard mode">🔥</span>`:""}${g.id==="review"?`<span class="mbadge">${monster().n} · ${monster().label}</span>`:""}<div class="art">${g.id==="review"&&window.MONSTER&&state()?MONSTER.cover(monster().n):g.art}</div>
         <div class="lab"><small>${g.topic.toUpperCase()}</small>${g.name}${state()&&NOSTAR.indexOf(g.id)<0?` <span style="color:#ffd23a;font-size:12px">${stStr(n)}</span>`:""}</div>${n?`<div class="prog" style="width:${n*33.4}%"></div>`:""}</div>`;
     }).join("")}</div></div>`;
   }).join("");
