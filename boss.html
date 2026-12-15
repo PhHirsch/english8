@@ -58,7 +58,7 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="game.js?v=14"></script>
+<script src="game.js?v=15"></script>
 <script src="bosses.js?v=6"></script>
 <script src="vocab-u2.js?v=5"></script><script src="vocab-u3.js?v=1"></script>
 <script>
@@ -142,7 +142,8 @@ function intro() {
   if (REVIEW) {
     $("app").innerHTML = `<div class="top"><a class="back" href="./">← All exercises</a><span class="small">Mistake box</span></div>
     <div class="panel center"><div class="small">Your own boss – made of your mistakes!</div><h1>${SEC.bossName}</h1>
-    <div style="max-width:240px;margin:0 auto">${BOSSART[SEC.boss]}</div>
+    ${(() => { const se = E8.getSession(), n = se && se.state && se.state.review ? se.state.review.length : 0, Z = [[0,130,"baby"],[6,160,"small"],[16,200,"big"],[31,250,"giant"],[51,300,"MEGA"]].filter(z => n >= z[0]).pop();
+      return `<div style="max-width:${Z[1]}px;margin:0 auto;transition:max-width .5s">${BOSSART[SEC.boss]}</div><div style="display:inline-block;background:#3fae5a;color:#fff;font-weight:900;padding:3px 12px;border-radius:12px">Size: ${Z[2].toUpperCase()} · ${n} words in your box</div><p class="de">Je mehr Fehler in deiner Kiste, desto größer wird dein Monster. Jedes richtige Wort lässt es schrumpfen!</p>`; })()}
     <p><b>${SEC.words.length} words</b> you got wrong in boss fights.<br>Get a word right and it leaves the box!</p>
     <p class="de">Das sind Wörter, die du in Boss-Kämpfen falsch hattest. Wenn du ein Wort richtig hast, verschwindet es aus der Kiste.</p>
     <p class="small">🪙 Coins once a day · Münzen 1x pro Tag</p>

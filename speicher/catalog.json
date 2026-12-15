@@ -89,6 +89,41 @@
 "price": 0
 },
 {
+"id": "brow-normal",
+"slot": "brows",
+"name": "Normal",
+"price": 0,
+"kind": "normal"
+},
+{
+"id": "brow-thick",
+"slot": "brows",
+"name": "Thick",
+"price": 0,
+"kind": "thick"
+},
+{
+"id": "brow-thin",
+"slot": "brows",
+"name": "Thin",
+"price": 0,
+"kind": "thin"
+},
+{
+"id": "brow-raised",
+"slot": "brows",
+"name": "Surprised",
+"price": 30,
+"kind": "raised"
+},
+{
+"id": "brow-mono",
+"slot": "brows",
+"name": "Monobrow",
+"price": 80,
+"kind": "mono"
+},
+{
 "id": "hs-short",
 "slot": "hairstyle",
 "name": "Short",
@@ -143,6 +178,55 @@
 "name": "Braids",
 "price": 0,
 "kind": "braids"
+},
+{
+"id": "hs-boxer",
+"slot": "hairstyle",
+"name": "Boxer cut",
+"price": 0,
+"kind": "boxer"
+},
+{
+"id": "hs-sidepart",
+"slot": "hairstyle",
+"name": "Side part",
+"price": 0,
+"kind": "sidepart"
+},
+{
+"id": "hs-curtains",
+"slot": "hairstyle",
+"name": "Middle part",
+"price": 0,
+"kind": "curtains"
+},
+{
+"id": "hs-spiky",
+"slot": "hairstyle",
+"name": "Spiky",
+"price": 0,
+"kind": "spiky"
+},
+{
+"id": "hs-afro",
+"slot": "hairstyle",
+"name": "Afro",
+"price": 0,
+"kind": "afro"
+},
+{
+"id": "hs-quiff",
+"slot": "hairstyle",
+"name": "Quiff",
+"price": 60,
+"kind": "quiff"
+},
+{
+"id": "hs-mullet",
+"slot": "hairstyle",
+"name": "Mullet",
+"price": 80,
+"kind": "mullet"
 },
 {
 "id": "hc-black",
@@ -883,6 +967,142 @@
 "lvl": 7
 },
 {
+"id": "gl-retro-carey",
+"slot": "glasses",
+"name": "Retro tortoiseshell glasses",
+"price": 220,
+"kind": "frame",
+"shape": "browline",
+"color": "carey",
+"metal": "#c9a24a"
+},
+{
+"id": "gl-retro-negro",
+"slot": "glasses",
+"name": "Retro black glasses",
+"price": 180,
+"kind": "frame",
+"shape": "browline",
+"color": "#1d1d22",
+"metal": "#b8bcc4",
+"edge": "#000"
+},
+{
+"id": "gl-retro-rojo",
+"slot": "glasses",
+"name": "Retro red glasses",
+"price": 180,
+"kind": "frame",
+"shape": "browline",
+"color": "#a8142c",
+"metal": "#c9a24a",
+"edge": "#5a0010"
+},
+{
+"id": "gl-redondas-oro",
+"slot": "glasses",
+"name": "Round gold glasses",
+"price": 150,
+"kind": "frame",
+"shape": "round",
+"thin": true,
+"metal": "#d4a93a"
+},
+{
+"id": "gl-redondas-carey",
+"slot": "glasses",
+"name": "Round tortoiseshell glasses",
+"price": 180,
+"kind": "frame",
+"shape": "round",
+"color": "carey"
+},
+{
+"id": "gl-pasta",
+"slot": "glasses",
+"name": "Thick black frames",
+"price": 120,
+"kind": "frame",
+"shape": "rect",
+"color": "#141416"
+},
+{
+"id": "gl-transp",
+"slot": "glasses",
+"name": "Crystal-clear glasses",
+"price": 140,
+"kind": "frame",
+"shape": "rect",
+"color": "rgba(220,235,255,.75)",
+"thick": 3
+},
+{
+"id": "gl-azul",
+"slot": "glasses",
+"name": "Blue glasses",
+"price": 130,
+"kind": "frame",
+"shape": "rect",
+"color": "#2a6ad8",
+"thick": 3
+},
+{
+"id": "gl-gato-negro",
+"slot": "glasses",
+"name": "Black cat-eye glasses",
+"price": 160,
+"kind": "frame",
+"shape": "cateye",
+"color": "#141416"
+},
+{
+"id": "gl-gato-rosa",
+"slot": "glasses",
+"name": "Pink cat-eye glasses",
+"price": 160,
+"kind": "frame",
+"shape": "cateye",
+"color": "#ff5fa8"
+},
+{
+"id": "gl-aviador",
+"slot": "glasses",
+"name": "Aviator glasses",
+"price": 200,
+"kind": "frame",
+"shape": "aviator",
+"metal": "#d4a93a"
+},
+{
+"id": "gl-aviador-sol",
+"slot": "glasses",
+"name": "Aviator sunglasses 😎",
+"price": 250,
+"kind": "frame",
+"shape": "aviator",
+"metal": "#d4a93a",
+"tint": "rgba(40,70,40,.8)"
+},
+{
+"id": "gl-hex",
+"slot": "glasses",
+"name": "Hexagon glasses",
+"price": 170,
+"kind": "frame",
+"shape": "hex",
+"metal": "#b8bcc4"
+},
+{
+"id": "gl-deporte",
+"slot": "glasses",
+"name": "Sport mirror shades 🌈",
+"price": 280,
+"kind": "frame",
+"shape": "sport",
+"color": "#1d1d22",
+"tint": "mirror"
+},
+{
 "id": "gl-3d",
 "slot": "glasses",
 "name": "3D glasses",
@@ -1325,5 +1545,79 @@
 "kind": "nutcracker",
 "color": "#c8283a",
 "adv": 20
+},
+{
+"id": "top-club-fck",
+"slot": "top",
+"name": "1. FC Kaiserslautern shirt ⚽",
+"price": 200,
+"kind": "club",
+"color": "#c8102e",
+"trim": "#fff",
+"numc": "#fff",
+"shoulder": "#fff"
+},
+{
+"id": "top-club-ger",
+"slot": "top",
+"name": "Germany shirt ⚽",
+"price": 200,
+"kind": "club",
+"color": "#f4f4f2",
+"pat": "band",
+"band": [
+"#1d1d1d",
+"#dd0000",
+"#ffce00"
+],
+"trim": "#1d1d1d",
+"numc": "#1d1d1d",
+"stars": 4,
+"starc": "#d4a93a"
+},
+{
+"id": "top-club-scp",
+"slot": "top",
+"name": "SC Paderborn 07 shirt ⚽",
+"price": 200,
+"kind": "club",
+"color": "#0057a8",
+"pat": "pin",
+"c2": "#14161c",
+"trim": "#14161c",
+"collar": "#fff",
+"numc": "#fff",
+"shoulder": "#14161c"
+},
+{
+"id": "top-club-eng",
+"slot": "top",
+"name": "England shirt ⚽",
+"price": 200,
+"kind": "club",
+"color": "#f6f6f4",
+"trim": "#1b2a5a",
+"collar": "#c8102e",
+"numc": "#1b2a5a",
+"shoulder": "#1b2a5a",
+"stars": 1,
+"starc": "#1b2a5a"
+},
+{
+"id": "top-club-usa",
+"slot": "top",
+"name": "USA shirt ⚽",
+"price": 200,
+"kind": "club",
+"color": "#f6f6f4",
+"pat": "band",
+"band": [
+"#b22234",
+"#f6f6f4",
+"#3c3b6e"
+],
+"trim": "#3c3b6e",
+"collar": "#b22234",
+"numc": "#3c3b6e"
 }
 ]
