@@ -35,7 +35,7 @@
     flushing = true;
     for (const it of mine) {
       const r = await api("result", Object.assign({ nr: s.nr, pin: s.pin }, it.data));
-      if (!r.ok && r.error === "network") break;
+      if (!r.ok && (r.error === "network" || r.error === "server")) { setTimeout(flushQueue, 15000 + Math.random() * 30000); break; }
       qSet(qGet().filter(x => x.id !== it.id));
       if (r.ok && r.state) { const t = getSession(); if (t) { t.state = r.state; setSession(t); } }
     }
@@ -148,7 +148,7 @@
     const prevStreakToday = se && se.state ? !!se.state.streakToday : true;
     const prevCoins = se && se.state ? se.state.coins : 0;
     const show = r => {
-      if (r.queued) { box.innerHTML = "📡 No internet right now. Your result is saved on this device and will be sent automatically next time you are online and logged in.<div style='font-size:14px;opacity:.75'>Kein Internet: Dein Ergebnis ist gespeichert und wird später automatisch gesendet.</div>"; return; }
+      if (r.queued) { box.innerHTML = "📡 Your result is saved on this device. It will be sent automatically in a moment (or the next time you log in). Your coins are safe!<div style='font-size:14px;opacity:.75'>Dein Ergebnis ist auf diesem Gerät gespeichert und wird gleich (oder beim nächsten Login) automatisch nachgeschickt. Deine Münzen gehen nicht verloren.</div>"; return; }
       let t = `<div style="font-size:30px;font-weight:900">+<span class="e8earn">0</span> 🪙</div>`;
       t += `<div>${"⭐".repeat(r.stars)}${"☆".repeat(3 - r.stars)} · You have <b>${r.state.coins} 🪙</b> now.</div>`;
       if (!r.first && !r.improved && !r.daily) t += `<div style="font-size:14px;opacity:.75">Played before: fewer coins. Get more stars for more coins! – Wiederholung: weniger Münzen, mehr Sterne bringen mehr.</div>`;
@@ -171,7 +171,7 @@
     const data = { game: game, mistakes: S.mistakes, secs: S.end && S.start ? Math.round((S.end - S.start) / 1000) : 0, total: S.total || 0, wrong: S.wrongWords || [], fixed: S.fixedWords || [] };
     call("result", data).then(r => {
       if (r.ok) { S.reportedResult = r; save(); show(r); }
-      else if (r.error === "network") { const q = qGet(); q.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2), nr: se.nr, data: data }); qSet(q); S.reportedResult = { queued: true }; save(); show(S.reportedResult); }
+      else if (r.error === "network" || r.error === "server") { const q = qGet(); q.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2), nr: se.nr, data: data }); qSet(q); S.reportedResult = { queued: true }; save(); show(S.reportedResult); setTimeout(flushQueue, 8000 + Math.random() * 20000); }
       else box.innerHTML = "⚠️ " + errText(r.error) + " <button onclick='location.reload()' style='font-size:16px'>Try again</button>";
     });
   }

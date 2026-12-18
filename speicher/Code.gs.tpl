@@ -85,7 +85,7 @@ function doGet() { return out({ ok: true, msg: "English 8 Speicher läuft." }); 
 function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
-    lock.waitLock(15000);
+    lock.waitLock(28000);
     const d = JSON.parse(e.postData.contents);
     return out(handle(d));
   } catch (err) {
@@ -346,7 +346,7 @@ function result(p, d) {
     const ex = extrasOf(p.v); ex.retoW = rt.week; setExtras(p, ex);
     retoNew = true;
   }
-  try { uebersicht(); } catch (x) {}
+  try { const cc = CacheService.getScriptCache(); if (!cc.get("uebT")) { cc.put("uebT", "1", 120); uebersicht(); } } catch (x) {}
   const perfectNew = mistakes === 0 && game !== "daily" && game !== "review" && !prev.some(r => String(r[3]) !== "" && Number(r[3]) === 0);
   return { ok: true, retoNew: retoNew, perfectNew: perfectNew, earned: earned, stars: stars, first: prev.length === 0, improved: prev.length > 0 && stars > best, daily: game === "daily", review: game === "review", state: state(p) };
 }
