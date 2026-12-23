@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>The Typo Gremlin · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#3b2a5a 0%,#120c1e 70%);--panel:#1f1730;--txt:#f6f0ff;--muted:#bfaedb;--line:#463765;--btn:#2b2043;--accent:#ffc83d;--accentTxt:#2a1c00;--accent2:#ffe08a;--bubble:#2d2245;--input:#150f22;--ok:#7be59a;--bad:#ff8a8a}
+  .press{position:relative;height:150px;overflow:hidden;background:linear-gradient(#5b4a86 0%,#3a2d5c 70%,#2a2044 70%)}
+  .press .pg{position:absolute;bottom:16px;width:76px;height:98px;background:#fffdf4;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.45);padding:9px;transition:transform .5s} .press .pg i{display:block;height:5px;background:#c9c2b4;margin:6px 0;border-radius:3px} .press .pg.bad i:nth-child(2n){background:#e0566a} .press .pg.done{transform:translateY(-8px)} .press .pg.done::after{content:"✔";position:absolute;right:4px;bottom:0;font-size:30px;color:#2f9a55;font-weight:900}
+  .press .gr{position:absolute;bottom:14px;font-size:58px;transition:left .8s}
+  .hud{display:flex;justify-content:space-between;padding:8px 12px;font-size:14px;color:var(--accent2)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=19"></script>
+<script src="engine.js?v=4"></script>
+<script>
+const CFG = {
+ "id": "gremlin-u2",
+ "key": "e8-gremlin-u2",
+ "icon": "👺",
+ "title": "The Typo Gremlin",
+ "topic": "Finding mistakes",
+ "time": "about 10 minutes",
+ "goLabel": "Catch him!",
+ "intro": "<p>Last night a gremlin got into the school computer. He changed words in the school magazine – and it goes to print in ten minutes! Find all the mistakes.</p><div class=\"de\">Ein Kobold hat in der Schülerzeitung Wörter verändert. Finde alle Fehler, bevor sie gedruckt wird!</div>",
+ "outro": "<div style=\"font-size:56px\">📰🎉</div><h1>The magazine is perfect!</h1><p>The Gremlin runs away: “Next time I will hide my mistakes better!”</p>",
+ "stages": [
+  {
+   "label": "Page 1",
+   "title": "Text 1: The ranch trip",
+   "intro": "<p>Modal auxiliaries. The Gremlin has changed some words in this text. <span class=\"de\">– Der Kobold hat 5 Stellen verändert. Tippe alle falschen Stellen an und prüfe dann.</span></p>",
+   "go": "🔍 Start searching",
+   "tasks": [
+    {
+     "t": "fixtext",
+     "text": "Yesterday our class visited a ranch in Kansas. We {must|had to|gestern → had to} get up at five o'clock. The farmer said: “You {mustn't to|mustn't|nach mustn't kein to} run near the horses!” At first Ben was scared, but after an hour he {can|was able to|Vergangenheit → was able to} ride a horse alone. We {was|were|we were} allowed to feed the cows, too. Next year we {will can|will be able to|will + be able to} stay for a whole week.",
+     "task": "Tap the 5 mistakes.",
+     "taskDe": "Tippe alle Fehler an.",
+     "pista": "<b>Gestern?</b> had to, was/were able to, was/were allowed to. <b>Morgen?</b> will have to, will be able to. Nach must, can und mustn't steht kein to."
+    }
+   ]
+  },
+  {
+   "label": "Page 2",
+   "title": "Text 2: Plans for Saturday",
+   "intro": "<p>If clauses (type I). The Gremlin has changed some words in this text. <span class=\"de\">– Der Kobold hat 4 Stellen verändert. Tippe alle falschen Stellen an und prüfe dann.</span></p>",
+   "go": "🔍 Start searching",
+   "tasks": [
+    {
+     "t": "fixtext",
+     "text": "If the weather {will be|is|kein will im if-Satz} good, we will go to the beach. If Mia {forget|forgets|she → -s} her money, I will help her. We will be late if the bus {don't|doesn't|the bus = it → doesn't} come. If you are hungry, we {buy|will buy|Folge → will} some hot dogs.",
+     "task": "Tap the 4 mistakes.",
+     "taskDe": "Tippe alle Fehler an.",
+     "pista": "<b>if-Satz:</b> simple present, nie will. <b>Folge:</b> will + Verb. Bei he/she/it: -s oder doesn't."
+    }
+   ]
+  },
+  {
+   "label": "Page 3",
+   "title": "Text 3: At the shop",
+   "intro": "<p>one / ones. The Gremlin has changed some words in this text. <span class=\"de\">– Der Kobold hat 4 Stellen verändert. Tippe alle falschen Stellen an und prüfe dann.</span></p>",
+   "go": "🔍 Start searching",
+   "tasks": [
+    {
+     "t": "fixtext",
+     "text": "I need new jeans because my old {one|ones|jeans = Mehrzahl → ones} are too small. This red T-shirt is nice, but I like the blue {ones|one|T-shirt = Einzahl → one} better. Which shoes do you want: the white {one|ones|shoes = Mehrzahl → ones} or the black ones? This shop is boring. Let's go to a bigger {ones|one|shop = Einzahl → one}!",
+     "task": "Tap the 4 mistakes.",
+     "taskDe": "Tippe alle Fehler an.",
+     "pista": "<b>one</b> steht für ein Ding, <b>ones</b> für mehrere. Schau, welches Nomen gemeint ist."
+    }
+   ]
+  },
+  {
+   "label": "Final page",
+   "title": "The lost words",
+   "intro": "<p>The Gremlin has stolen one word or a comma from every sentence. Where does it go?</p><div class=\"de\">Aus jedem Satz fehlt etwas. Tippe die Lücke an, in die es gehört.</div>",
+   "go": "▶",
+   "tasks": [
+    {
+     "t": "gap",
+     "w": ",",
+     "s": "If it rains we will stay at home.",
+     "a": [
+      3
+     ],
+     "hint": "Steht der if-Satz vorne, kommt danach ein Komma.",
+     "none": "No comma – kein Komma"
+    },
+    {
+     "t": "gap",
+     "w": ",",
+     "s": "We will stay at home if it rains.",
+     "a": [
+      -1
+     ],
+     "hint": "Steht der if-Satz hinten, kommt kein Komma.",
+     "none": "No comma – kein Komma"
+    },
+    {
+     "t": "gap",
+     "w": "allowed",
+     "s": "You aren't to eat in here.",
+     "a": [
+      2
+     ],
+     "hint": "be allowed to: You aren't allowed to …"
+    },
+    {
+     "t": "gap",
+     "w": "not",
+     "s": "You must run near the horses.",
+     "a": [
+      2
+     ],
+     "hint": "not steht direkt nach dem Modalverb: must not."
+    },
+    {
+     "t": "gap",
+     "w": "be",
+     "s": "We will able to come tomorrow.",
+     "a": [
+      2
+     ],
+     "hint": "will be able to"
+    }
+   ]
+  }
+ ]
+};
+CFG.scene = S => { const n = CFG.stages.length, d = S.done ? n : S.stage;
+  return `<div class="press">${CFG.stages.map((x, i) => `<div class="pg ${i < d ? "done" : "bad"}" style="left:${6 + i * 19}%"><i></i><i></i><i></i><i></i><i></i></div>`).join("")}<div class="gr" style="left:${S.done ? 104 : 12 + d * 19}%">👺</div></div><div class="hud"><span>📰 The school magazine</span><span>${d} / ${n} ✔</span></div>`; };
+JUEGO.start(CFG);
+</script>
+</body>
+</html>

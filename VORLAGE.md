@@ -130,3 +130,11 @@ Alle Kurs-Seiten heißen „The Hirsch Games“. Dateien: `logo.svg` (goldene Na
 - Satzbau-Aufgaben: Zurücksetzen-Button immer als `btn rs` („↺ Start again – Wörter zurück“, hellblau, gestrichelt, rechts), damit er nicht wie ein Wort-Chip aussieht.
 
 - Neue Inhalte zeitgesteuert: `from: "JJJJ-MM-TT"` bei Vokabel-Abschnitten (vocab-uX.js) und GRAMMAR-Einträgen (index.html) → erscheint erst ab diesem Tag.
+
+## 12. Neu seit 23.12.2026 (alle 5 Seiten)
+- **Gestufte Hilfe** (Motor): Knopf „Help 1/3“ in jeder Aufgabe außer im Hard mode. 1 = Regel/Pista (gratis), 2 = halbe Lösung, 3 = Lösung (Aufgabe kommt später nochmal). Ab Stufe 2 beim ersten Spielen −1 Münze (höchstens 10), viele Hilfen senken die Sterne (4 Hilfen = 1 Fehler), Krone nur ohne. `noHelp: true` im Spiel schaltet sie ab.
+- **Neue Aufgabentypen**: `fixtext` {text:"… {falsch|richtig|Erklärung} …"}, `gap` {w, s, a:[Index], none?}, `copy` {w, de}. Beispiele: gremlin.html / erratas.html und copy.html.
+- **Profilkarte** card.html, Werte aus **skills.js**. Neues Spiel: id beim passenden Skill eintragen und unter GAMES Link + Name ergänzen.
+- **Admin** lehrer.html: nur Nummern aus `LEHRER` in Code.gs (= 30). Übersicht, Profil mit Lernbericht, Stadtname, Zugänge (PIN zurücksetzen). Datenquelle: Blätter „Ergebnisse“ (Spalte J = Hilfen) und „Statistik“.
+- **Namenswahl** für die Stadt: Start, Freigabe, Abstimmung und Gewinner in lehrer.html, Mitmachen in home.html#hood. Blatt „Stadtname“.
+- **Kopftuch**: Frisur mit kind "scarf", 6 Farben, kostenlos.

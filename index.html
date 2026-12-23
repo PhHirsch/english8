@@ -226,9 +226,10 @@
 <div class="ov" id="pinov" style="z-index:40"><div class="sheet pinbox" id="pinbox"></div></div>
 <div class="tour" id="tour"><div class="hole" id="hole"></div><div class="tip" id="tip"></div></div>
 
-<script src="game.js?v=18"></script>
+<script src="game.js?v=19"></script>
 <script src="bosses.js?v=10"></script>
 <script src="monster.js?v=1"></script>
+<script src="skills.js?v=1"></script>
 <script src="covers.js?v=12"></script>
 <script src="vocab-u2.js?v=10"></script><script src="vocab-u3.js?v=1"></script>
 <script src="cards.js?v=3"></script>
@@ -239,6 +240,7 @@ window.VOCAB = window.VOCAB || {}; window.COVERS = window.COVERS || {};
 
 /* ===== Spiele (neueste oben). icon = Emoji für Karte/Abenteuerkarte. Vokabel-Bosse kommen automatisch aus vocab-*.js ===== */
 const GRAMMAR = [
+  {id:"gremlin-u2", unit:"u2", icon:"👺", file:"gremlin.html", topic:"Finding mistakes · revision", name:"The Typo Gremlin", info:"A gremlin has changed words in the school magazine. Find every mistake before it goes to print!", accent:"#ffc83d", color:"linear-gradient(135deg,#2a1c4a,#a07a2a)", isNew:true},
   {id:"modals-time", unit:"u2", icon:"⏳", file:"time-machine.html", topic:"Modal auxiliaries", name:"The Time Machine", info:"Jump between 1870 and today. Find five missing parts – and use the right forms to get home.", accent:"#a07a2a", color:"linear-gradient(135deg,#4a3418,#8a6a2a)", isNew:true},
   {id:"modals-storm", unit:"u2", icon:"🌪️", file:"storm-chasers.html", topic:"Modal auxiliaries", name:"Storm Chasers", info:"A huge tornado is coming! Race Team Twister through Kansas and film it first.", accent:"#6a7a8c", color:"linear-gradient(135deg,#2a3440,#5a6a7c)", isNew:true},
   {id:"if-clauses", unit:"u2", icon:"🚀", file:"if-clauses.html", topic:"If clauses (type I)", name:"Mission Orion", info:"A meteorite has hit the space station. Repair all systems before the oxygen runs out.", accent:"#2b4a8f", color:"linear-gradient(135deg,#16224a,#2b4a8f)"},
@@ -271,6 +273,7 @@ if (Object.values(VOCAB).some(u => u.sections && u.sections.length)) {
     if (BU) BOSSCARDS.push({id:"final-"+key, href:"final.html?u="+key.slice(1), topic:"Final boss · "+title, name:BU[1], info:`The final boss of ${title}! 3 phases, harder and harder – everything from the unit. Perfect before the test. – Endgegner: ideal vor der Klassenarbeit.`, art:`<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg${key}" cx=".5" cy="1.1" r=".9"><stop offset="0" stop-color="#ff5a2a"/><stop offset="1" stop-color="#1a0404"/></radialGradient></defs><rect width="220" height="140" rx="10" fill="url(#bg${key})"/><text x="110" y="98" font-size="74" text-anchor="middle">${BU[0]}</text><rect x="40" y="14" width="140" height="10" rx="5" fill="#0008" stroke="#ff5a2a"/><rect x="42" y="16" width="96" height="6" rx="3" fill="#ff3a2a"/><text x="110" y="128" font-family="Arial Black,Impact" font-size="13" fill="#ffd23a" text-anchor="middle">JEFE FINAL</text></svg>`, accent:"#ff3a2a", color:"linear-gradient(135deg,#3a0a0a,#ff3a2a)", shelf:key+"-g", isNew:true, boss:true}); gr.forEach(g => ALL.push({id:g.id, href:g.file, topic:g.topic, name:g.name, info:g.info, art:COVER(g), accent:ACC(g), color:g.color, shelf:key+"-g", isNew:g.isNew})); }
   if (u && u.sections.length) {
     SHELVES.push({key:key+"-v", title:title, sub:"Vocabulary bosses"});
+    ALL.push({id:"copy-"+key, href:"copy.html?u="+key, topic:"Spelling", name:"Look, Cover, Write", info:"Look at the word, cover it, write it from memory. Ten words, five minutes. – Ansehen, verdecken, schreiben.", art:`<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><rect width="220" height="140" fill="#1d6a6a"/><g transform="rotate(-6 110 70)"><rect x="50" y="26" width="120" height="92" rx="6" fill="#fffdf4"/><path d="M50 52h120M50 72h120M50 92h120" stroke="#b9d6ee" stroke-width="2"/><path d="M68 26v92" stroke="#e28a8a" stroke-width="2"/></g><text x="112" y="92" font-size="62" text-anchor="middle">🙈</text></svg>`, accent:"#2fb0a8", color:"linear-gradient(135deg,#0f3a3a,#2fb0a8)", shelf:key+"-v", isNew:true});
     u.sections.forEach(s => { const c = BOSSCOL[s.boss]||["#333333","#555555"]; ALL.push({id:s.id, href:"boss.html?id="+s.id, topic:"Vocabulary boss · "+s.part, name:s.title, info:`Fight ${s.bossName}! ${s.words.length} words · Vocabulary ${s.pages}`, art:BOSSART[s.boss]||"", accent:c[1], color:`linear-gradient(135deg,${c[0]},${c[1]})`, shelf:key+"-v"}); });
   }
 });
@@ -336,7 +339,7 @@ function hero(){
   const nCrown = s && s.perfect ? s.perfect.length : 0;
   let h = `<div class="ava ${nCrown?"maestro":""}" id="ava">${E8.avatarSVG(s?s.equipped:null)}</div><div class="podium"></div>`;
   if (s) {
-    h += `<div class="pname D">PLAYER #${s.nr}</div>${"title" in s ? `<button class="titulo D" onclick="titlePicker()" title="Choose your title – Titel wählen"><span>${titleOf(s)[1]}</span></button><br>` : ""}${nCrown?`<div class="crowns" title="Games without a single mistake – Spiele ohne Fehler">👑 Flawless × ${nCrown}</div>`:""}${s && window.CROMOS?`<a class="albumlink" href="album.html">📒 Cards ${CROMOS.filter(c=>cromoState(s,c.id).got).length}/${CROMOS.length}</a>`:""}<div class="psub">${SITE.sub}</div><div class="badges">${ACH.map(a=>`<span class="${s.stats&&a[3](s)?"":"off"}" title="${a[1]}: ${a[2]}">${a[0]}</span>`).join("")}</div>${"mustSetPin" in s ? `<button class="pinlink" onclick="pinDialog(false)">🔑 Change PIN</button>` : ""}`;
+    h += `<div class="pname D">PLAYER #${s.nr}</div>${"title" in s ? `<button class="titulo D" onclick="titlePicker()" title="Choose your title – Titel wählen"><span>${titleOf(s)[1]}</span></button><br>` : ""}${nCrown?`<div class="crowns" title="Games without a single mistake – Spiele ohne Fehler">👑 Flawless × ${nCrown}</div>`:""}${s && window.CROMOS?`<a class="albumlink" href="album.html">📒 Cards ${CROMOS.filter(c=>cromoState(s,c.id).got).length}/${CROMOS.length}</a>`:""}<a class="albumlink" href="card.html">🃏 Player card${(v => v === null ? "" : " · " + v)(SKILL.calc(SKILL.fromState(s).now).all)}</a>${s.teacher ? `<a class="albumlink" href="lehrer.html">📊 Admin</a>` : ""}<div class="psub">${SITE.sub}</div><div class="badges">${ACH.map(a=>`<span class="${s.stats&&a[3](s)?"":"off"}" title="${a[1]}: ${a[2]}">${a[0]}</span>`).join("")}</div>${"mustSetPin" in s ? `<button class="pinlink" onclick="pinDialog(false)">🔑 Change PIN</button>` : ""}`;
   } else if (E8.online()) {
     h += `<div class="login"><div class="D" style="font-size:22px">LOG IN</div><div class="de" style="margin-bottom:8px">Collect coins and dress your avatar! – Melde dich an.</div>
       <div class="row" style="align-items:flex-end"><div><label>NUMBER</label><input id="nr" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div>
@@ -447,6 +450,8 @@ function mineBox(){
         <button class="tbtn2" onclick="openGoal()">${ready&&lvOk?"🛒 Buy it!":"See it in the shop"}</button></div></div></div>`;
     } else h += `<div class="tile"><h3 class="D">🎯 MY GOAL</h3><p style="margin:4px 0">What are you saving for? Pick something in the shop and see how much you still need.</p><div class="de">Wähle im Shop ein Teil als Ziel (🎯) – hier siehst du dann, wie viele Münzen noch fehlen.</div><button class="tbtn2" onclick="tab=0;openShop('shop')">🛒 Go to the shop</button></div>`;
   }
+  const ct = s.city;
+  if (ct && (ct.phase === "vorschlag" && !ct.mine || ct.phase === "abstimmung" && !ct.vote)) h = `<div class="tile"><h3 class="D">🗳️ NAME OUR TOWN!</h3><p style="margin:4px 0">${ct.phase === "vorschlag" ? "Suggest a name!" : "Vote for your favourite name!"}</p><div class="de">${ct.phase === "vorschlag" ? "Schlag einen Namen für eure Stadt vor." : "Stimme für deinen Lieblingsnamen ab."}</div><a class="tbtn2" style="display:inline-block;text-decoration:none" href="home.html#hood">Go to town</a></div>` + h;
   if (innerWidth <= 900) { el.innerHTML = h0; $("mine2").innerHTML = h; }
   else el.innerHTML = h0 + h;
 }
