@@ -144,3 +144,13 @@ Alle Kurs-Seiten heißen „The Hirsch Games“. Dateien: `logo.svg` (goldene Na
 - Neue allgemeine Skins immer in alle `catalog.py` eintragen; nur Landeskunde-Teile sind kursspezifisch (EF/WP10: Spanien-Skins).
 - Neue Skins und Hausteile brauchen keine neue Code.gs (der Server liest `shop.json`).
 - Neue Gartenteile bekommen ein Symbol in `ICON` (`home.html`).
+
+
+## 14. Spielhalle in 3D (seit 24.12.2026)
+
+- Dateien, in allen fünf Kursen gleich: `arcade.html` (nur Texte und Vokabel-Einbindung verschieden), `arcade3d.js`, `three.min.js`. Je Kurs eigen: `arcade-data.js` (Verben und Fanfarben).
+- Spiele: `arcade-snake`, `arcade-pong`, `arcade-tor`; Links `arcade.html?g=snake|pong|tor`.
+- Verben ergänzen: Zeile in `arcade-data.js`. Spanisch `reg` = [Infinitiv, Deutsch], `irr` = [Infinitiv, sechs Formen, Deutsch]; Englisch `verbs` = [Grundform, simple past, past participle, Deutsch].
+- Neue Unit: in `arcade.html` das `vocab-uX.js` genauso einbinden wie in `boss.html`. Die Unit erscheint dann von selbst in der Auswahl.
+- Münzen und Sterne laufen über `E8.reportInto` wie bei allen Spielen. **Kein neuer Code.gs nötig**, der Server nimmt neue Spiel-IDs an.
+- Nach Änderungen die `?v=`-Nummer in `arcade.html` erhöhen.
