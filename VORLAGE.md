@@ -138,3 +138,9 @@ Alle Kurs-Seiten heißen „The Hirsch Games“. Dateien: `logo.svg` (goldene Na
 - **Admin** lehrer.html: nur Nummern aus `LEHRER` in Code.gs (= 30). Übersicht, Profil mit Lernbericht, Stadtname, Zugänge (PIN zurücksetzen). Datenquelle: Blätter „Ergebnisse“ (Spalte J = Hilfen) und „Statistik“.
 - **Namenswahl** für die Stadt: Start, Freigabe, Abstimmung und Gewinner in lehrer.html, Mitmachen in home.html#hood. Blatt „Stadtname“.
 - **Kopftuch**: Frisur mit kind "scarf", 6 Farben, kostenlos.
+
+## 13. Skins und Haus gleich halten (24.12.2026)
+- Frisuren, Augenbrauen (Slot `brows`), Figur vor dem Haus (`house_head.part`, braucht `eq:` beim Aufruf von `H.svg`), Gartenplätze 5+6, Vogelscheuche und Gartenwege sind in allen fünf Repos gleich.
+- Neue allgemeine Skins immer in alle `catalog.py` eintragen; nur Landeskunde-Teile sind kursspezifisch (EF/WP10: Spanien-Skins).
+- Neue Skins und Hausteile brauchen keine neue Code.gs (der Server liest `shop.json`).
+- Neue Gartenteile bekommen ein Symbol in `ICON` (`home.html`).

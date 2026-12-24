@@ -73,11 +73,12 @@
 <div class="wrap" id="app"></div>
 <div class="ov" id="ov"><div class="box" id="ovbox"></div></div>
 <script src="game.js?v=19"></script>
-<script src="house.js?v=16"></script>
+<script src="house.js?v=17"></script>
 <script>
 const $ = id => document.getElementById(id);
 const H = window.HOUSE;
-const ICON = { tree:"🌳", pine:"🌲", apple:"🍎", flowers:"🌷", veg:"🥕", bench:"🪑", bbq:"🍖", doghouse:"🐕", gnomes:"🧙", trampoline:"🤸", swing:"🎠", pond:"🦆", car:"🚗", pool:"🏊", boat:"⛵", corvey:"🏰", fountain:"⛲", xmas:"🎄", snowman:"⛄", pumpkins:"🎃", eggs:"🥚", dino:"🦖", ufo:"🛸", rocket:"🚀", taxi:"🚕", liberty:"🗽", schoolbus:"🚌", amish:"🐴", ggbridge:"🌉", walkstar:"⭐", robot:"🤖", nascar:"🏎️",
+const ICON = { gingerbread:"🍪", scarecrow:"👒", garden:"🌻", niagara:"🌊",
+  tree:"🌳", pine:"🌲", apple:"🍎", flowers:"🌷", veg:"🥕", bench:"🪑", bbq:"🍖", doghouse:"🐕", gnomes:"🧙", trampoline:"🤸", swing:"🎠", pond:"🦆", car:"🚗", pool:"🏊", boat:"⛵", corvey:"🏰", fountain:"⛲", xmas:"🎄", snowman:"⛄", pumpkins:"🎃", eggs:"🥚", dino:"🦖", ufo:"🛸", rocket:"🚀", taxi:"🚕", liberty:"🗽", schoolbus:"🚌", amish:"🐴", ggbridge:"🌉", walkstar:"⭐", robot:"🤖", nascar:"🏎️",
   plaster:"🏠", wood:"🪵", brick:"🧱", timber:"🏡", log:"🛖", stone:"🪨", glass:"🏙️", rainbow:"🌈", gold:"👑",
   gable:"🏠", hip:"🏘️", flat:"🏢", green:"🌱", thatch:"🌾", pagoda:"🏯",
   classic:"🪟", shutter:"🪟", round:"⭕", arch:"⛪", wide:"🖼️", stained:"🎨", heart:"💖",
@@ -125,7 +126,7 @@ function stageBox() {
 function build(msg, ok) {
   const s = st();
   const tabDef = H.TABS[TAB];
-  let html = `<div class="main"><div><div class="scene" id="scene"><div class="cloud" style="top:30px"></div><div class="cloud" style="top:90px;animation-delay:-18s;opacity:.7"></div>${H.svg(trying, stars(), { avatar: E8.myAvatar(), eq: s.state ? s.state.equipped : null, nr: s.nr, uid: "me" })}</div>${stageBox()}</div><div class="panel">`;
+  let html = `<div class="main"><div><div class="scene" id="scene"><div class="cloud" style="top:30px"></div><div class="cloud" style="top:90px;animation-delay:-18s;opacity:.7"></div>${H.svg(trying, stars(), { avatar: E8.myAvatar(), eq: s.equipped, nr: s.nr, uid: "me" })}</div>${stageBox()}</div><div class="panel">`;
   html += `<div class="tabs">${H.TABS.map((t, i) => `<button class="${i === TAB ? "on" : ""}" data-t="${i}">${t[0]}</button>`).join("")}</div>`;
   tabDef[1].forEach(slot => {
     html += `<h4>${H.SLOTNAME[slot].toUpperCase()}</h4>`;
