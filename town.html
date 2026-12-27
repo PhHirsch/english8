@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Stag Town 3D · The Hirsch Games</title><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="logo.svg">
+<html lang="en"><head><meta charset="utf-8"><title>Stag Town 3D · The Hirsch Games</title><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="logo.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Patrick+Hand&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -10,7 +10,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#8fd0ee;color:var(--ti
 button{font:800 15px/1.1 Nunito,system-ui,sans-serif;color:var(--tinte);border:0;cursor:pointer;min-height:44px;padding:0 14px;border-radius:12px;background:var(--creme);touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+.dex{font-style:italic}.deb{font:600 14px/1 inherit;font-family:inherit;font-size:14px;color:#6b5a6e;background:none;border:1.5px solid #d9cbb8;border-radius:99px;padding:7px 12px;margin:2px 0;cursor:pointer;min-height:32px}</style></head><body>
 <style>
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
 #top{position:fixed;left:12px;right:12px;top:12px;display:flex;gap:10px;justify-content:space-between;align-items:flex-start;pointer-events:none;flex-wrap:wrap}
@@ -18,7 +18,7 @@ button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
 #sign{background:var(--blau);color:#fff;padding:9px 16px 10px;border-radius:10px;box-shadow:inset 0 0 0 3px #fff,0 0 0 3px var(--blau);margin:3px}
 #sign{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}#sign img{grid-row:1/3}#sign h1{font:400 25px/1 "Lilita One",Nunito,sans-serif;margin:0}
 #rest{display:flex;gap:8px;flex-wrap:wrap}#rest>button[aria-pressed=true]{background:var(--ziegel);color:#fff}#opt .pri{background:var(--ziegel);color:#fff}#mehr{display:none}
-@media(max-width:1180px){#mehr{display:block}body:not(.mehr) #rest{display:none}}
+#mehr{display:block}body:not(.mehr) #rest{display:none}
 .over #pad,.over #tags,.over #low:not(:has(#talk:not([hidden]))){display:none!important}
 #sign p{margin:3px 0 0;font-size:14px}
 #opt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
@@ -27,9 +27,9 @@ button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
 .seg button[aria-pressed=true]{background:var(--ziegel);color:#fff}
 @media(max-width:760px){#sign p{display:none}#opt{justify-content:flex-start}.seg button{padding:0 9px;font-size:14px}}
 </style>
-<canvas id="view" tabindex="0" aria-label="3D-Stadt, mit Pfeiltasten laufen"></canvas>
-<header id="top"><div id="sign"><img src="logo.svg" alt="" width="44" height="44"><h1>Stag Town</h1><p>Entwurf zum Ausprobieren, Figuren und Texte sind Beispiele</p></div>
-<button id="menue" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Menü</span></button><div id="opt"><button id="misb" class="pri">Missions</button><button id="plan" class="pri" aria-pressed="false">Stadtplan</button><button id="mein" class="pri">Mein Haus</button><button id="adv" class="pri">Abenteuer</button><button id="karte" class="pri">My card</button><button id="mehr" aria-expanded="false">Mehr</button><div id="rest"><button id="halle">Spielhalle</button><button id="zweit">Zu zweit spielen</button><button id="tierwahl">Haustier wählen</button><button id="kmtest" hidden>Klassenmonster testen</button><button id="ton" aria-pressed="false">Ton aus</button><button id="spar" aria-pressed="false">Sparmodus</button><button id="raus">Zur alten Startseite</button><button id="padb" aria-pressed="false">Steuerkreuz</button></div></div></header>
+<canvas id="view" tabindex="0" aria-label="3D town, walk with the arrow keys"></canvas>
+<header id="top"><div id="sign"><img src="logo.svg" alt="" width="44" height="44"><h1>Stag Town</h1><p></p></div>
+<button id="menue" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Menu</span></button><div id="opt"><button id="misb" class="pri">Missions</button><button id="plan" class="pri" aria-pressed="false">Town map</button><button id="mein" class="pri">My home</button><button id="adv" class="pri">Adventure</button><button id="karte" class="pri">My card</button><button id="mehr" aria-expanded="false">More</button><div id="rest"><button id="halle">Arcade</button><button id="zweit">Play in pairs</button><button id="tierwahl">Choose a pet</button><button id="kmtest" hidden>Test the class monster</button><button id="deb" aria-pressed="false">German help: off</button><button id="ton" aria-pressed="false">Sound off</button><button id="spar" aria-pressed="false">Light mode</button><button id="raus">Home page</button><button id="padb" aria-pressed="false">Joystick</button></div></div></header>
 <style>
 #low{position:fixed;left:12px;right:12px;bottom:14px;display:grid;justify-items:center;gap:10px;pointer-events:none}
 #low>*{pointer-events:auto}
@@ -83,8 +83,8 @@ button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
 #mib .row{margin-top:12px}.next .row{margin:0!important}button.go{border:0}.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--ziegel);color:#fff;font-weight:800;font-size:15px;text-decoration:none}#mib .alt{background:#ead9ba;color:var(--tinte)}
 .tag{position:fixed;left:0;top:0;pointer-events:none;background:var(--creme);border-radius:9px;padding:2px 9px;font-size:14px;font-weight:800;white-space:nowrap}
 </style>
-<div id="ghud"><button id="quit">Aufhören</button><div id="task"><b id="gq"></b><span id="gs"></span><div id="zeitb" hidden><i></i></div></div><div id="stand"></div></div><div id="goals"></div><p id="flash" hidden aria-live="polite"></p>
-<p id="load">Die Stadt wird gebaut …</p><p id="rundh" hidden role="status"></p><div id="tags"></div><div id="pins"></div><div id="mis" hidden><div id="mib" role="dialog" aria-label="Missionen"></div></div>
+<div id="ghud"><button id="quit">Stop</button><div id="task"><b id="gq"></b><span id="gs"></span><div id="zeitb" hidden><i></i></div></div><div id="stand"></div></div><div id="goals"></div><p id="flash" hidden aria-live="polite"></p>
+<p id="load">Building the town …</p><p id="rundh" hidden role="status"></p><div id="tags"></div><div id="pins"></div><div id="mis" hidden><div id="mib" role="dialog" aria-label="Missions"></div></div>
 <style>
 #links{position:fixed;left:15px;top:92px;width:min(340px,calc(100vw - 30px));display:grid;gap:9px;justify-items:start;pointer-events:none}#links>*{pointer-events:auto}
 #hud{display:flex;flex-wrap:wrap;gap:6px}#hud>*{min-height:36px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:800;display:inline-flex;align-items:center;background:var(--creme)}#h-mon.s1,#h-mon.s2{background:#8fd86a}#h-mon.s3{background:#2f7a3a;color:#fff}#h-mon.s4{background:#4a2f70;color:#fff}
@@ -111,14 +111,14 @@ button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
 #opt button{white-space:nowrap}.karte{border-radius:20px;padding:16px;color:#1c2240;border:5px solid #fff6e4;box-shadow:0 6px 0 rgba(43,26,46,.25)}.karte.t0{background:linear-gradient(150deg,#f0c49a,#c98248)}.karte.t1{background:linear-gradient(150deg,#f1f5fa,#aab6c6)}.karte.t2{background:linear-gradient(150deg,#ffe99a,#e0a92e)}.kk{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.kk>div:first-child{display:grid;text-align:center;font-weight:800}.kges{font:400 60px/1 "Lilita One",Nunito,sans-serif}.kav svg{width:100%;max-height:190px;border-radius:14px;display:block}.knr{text-align:center;font:400 24px "Lilita One",Nunito,sans-serif;margin:8px 0;border-top:2px solid rgba(28,34,64,.3);padding-top:8px}.kw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 8px}.kw>div{text-align:center;font-size:12px;font-weight:800;min-width:0;overflow-wrap:anywhere}.kw b{display:block;font:400 26px/1.1 "Lilita One",Nunito,sans-serif}.kw span{display:block}.kw .aus{opacity:.5}
 .ruf{margin-top:8px;background:var(--creme);border-radius:12px;padding:8px 12px}.ruf small,.ruf b,.ruf span{display:block}.ruf small{color:#a32d1c;font-weight:800}.ruf span{font-size:14px}
 #rand{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 62%,rgba(60,25,20,.26))}
-@media(max-width:1180px){.mehr #links{display:none}}@media(max-width:760px){body:not(.over) #opt{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#opt>button{font-size:15px;padding:0 6px;grid-column:span 2}#mein,#karte{grid-column:span 2}#rest{grid-column:1/-1}#links{top:198px}#zt{font-size:18px;line-height:24px}#zettel{background-image:none;padding:10px 12px;max-height:34vh}#meld{top:auto;bottom:190px;font-size:16px}#hud>*{min-height:32px;padding:0 9px;font-size:13px}}
+.mehr #links{display:none}@media(max-width:760px){body:not(.over) #opt{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#opt>button{font-size:15px;padding:0 6px;grid-column:span 2}#mein,#karte{grid-column:span 2}#rest{grid-column:1/-1}#links{top:198px}#zt{font-size:18px;line-height:24px}#zettel{background-image:none;padding:10px 12px;max-height:34vh}#meld{top:auto;bottom:190px;font-size:16px}#hud>*{min-height:32px;padding:0 9px;font-size:13px}}
 @media(min-width:761px) and (min-height:501px){#top{flex-wrap:nowrap;align-items:flex-start}#sign,#menue{flex-shrink:0}#opt{min-width:0}}
 </style>
-<div id="rand"></div><div id="blende"></div><div id="platsch" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="#8a3fa8"><circle cx="22" cy="28" r="15"/><circle cx="70" cy="20" r="19"/><circle cx="48" cy="48" r="17"/><circle cx="86" cy="58" r="13"/><circle cx="12" cy="66" r="11"/><rect x="17" y="30" width="6" height="36" rx="3"/><rect x="62" y="24" width="8" height="46" rx="4"/><rect x="46" y="50" width="6" height="38" rx="3"/><rect x="84" y="58" width="5" height="30" rx="2.5"/></g></svg></div><div id="kleiste"><b id="kl-n"></b><div class="kbar"><i id="kl-i"></i></div><span id="kl-s" role="status"></span><button id="kl-x">Kampf verlassen</button></div><div id="links"><div id="hud"><button id="h-klasse" hidden></button><span id="h-geld"></span><button id="h-asta"></button><button id="h-herz" hidden></button><button id="h-kom" hidden aria-label="Kompass"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l6 17-6-4-6 4z" fill="#5a2fa0"/></svg><span></span></button><button id="h-caso" hidden></button><button id="h-metro">Subway</button><button id="h-mon"></button></div>
-<button id="naechst"></button><section id="zettel" hidden aria-live="polite"><h2 id="zn"></h2><p id="zt"></p><p id="zh"></p><div class="row"><button id="zhelp"></button><button id="zmini" class="alt">Einklappen</button></div></section></div><p id="meld" hidden role="status"></p>
-<div id="low"><p id="quest" hidden></p><p id="hint">Tippe auf den Boden, eine Person oder eine Tür. Ziehen dreht die Kamera. Am Laptop gehen auch die Pfeiltasten.</p><button id="act" hidden></button>
+<div id="rand"></div><div id="blende"></div><div id="platsch" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="#8a3fa8"><circle cx="22" cy="28" r="15"/><circle cx="70" cy="20" r="19"/><circle cx="48" cy="48" r="17"/><circle cx="86" cy="58" r="13"/><circle cx="12" cy="66" r="11"/><rect x="17" y="30" width="6" height="36" rx="3"/><rect x="62" y="24" width="8" height="46" rx="4"/><rect x="46" y="50" width="6" height="38" rx="3"/><rect x="84" y="58" width="5" height="30" rx="2.5"/></g></svg></div><div id="kleiste"><b id="kl-n"></b><div class="kbar"><i id="kl-i"></i></div><span id="kl-s" role="status"></span><button id="kl-x">Leave the fight</button></div><div id="links"><div id="hud"><button id="h-klasse" hidden></button><span id="h-geld"></span><button id="h-asta"></button><button id="h-herz" hidden></button><button id="h-kom" hidden aria-label="Kompass"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l6 17-6-4-6 4z" fill="#5a2fa0"/></svg><span></span></button><button id="h-caso" hidden></button><button id="h-metro">Subway</button><button id="h-mon"></button></div>
+<button id="naechst"></button><section id="zettel" hidden aria-live="polite"><h2 id="zn"></h2><p id="zt"></p><p id="zh"></p><div class="row"><button id="zhelp"></button><button id="zmini" class="alt">Hide</button></div></section></div><p id="meld" hidden role="status"></p>
+<div id="low"><p id="quest" hidden></p><p id="hint">Tap on the ground, a person or a door. Drag to turn the camera. On a laptop you can also use the arrow keys.</p><button id="act" hidden></button>
 <section id="talk" hidden aria-live="polite"><h2 id="who"></h2><p id="say"></p><p id="de"></p><div id="ans"></div></section></div>
-<div id="pad" aria-label="Steuerkreuz"><svg viewBox="0 0 132 132" aria-hidden="true"><path d="M66 12l12 15H54zM66 120l12-15H54zM12 66l15-12v24zM120 66l-15-12v24z" fill="#2b1a2e" opacity=".55"/></svg><div id="knob"></div></div>
+<div id="pad" aria-label="Joystick"><svg viewBox="0 0 132 132" aria-hidden="true"><path d="M66 12l12 15H54zM66 120l12-15H54zM12 66l15-12v24zM120 66l-15-12v24z" fill="#2b1a2e" opacity=".55"/></svg><div id="knob"></div></div>
 <div id="menu" hidden><div role="dialog" aria-labelledby="mt"><h2 id="mt"></h2><p id="mp"></p><ul id="ml"></ul><div class="row" id="mr"></div></div></div>
 <style>
 #mbar{position:fixed;left:12px;top:12px;width:min(440px,calc(100vw - 24px));background:rgba(20,12,36,.9);color:#fff;border-radius:16px;padding:10px 14px 12px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;z-index:3;font-weight:800}#mbar .kbar{grid-column:1/3;height:18px;margin:0;background:#3a2a5a}#mbar .kbar i{transition:width .4s;background:#ff6a3c}#mb-h{color:#ff7aa8;font-size:20px;line-height:1;letter-spacing:2px}#mb-s{grid-column:1/3;font-size:14px;min-height:1.3em;color:#ffe08a}
@@ -129,7 +129,7 @@ button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
 .bf{background:#f3e6c8;border-radius:4px;padding:20px 22px 14px;box-shadow:0 5px 0 rgba(43,26,46,.2);transform:rotate(-1deg);margin:10px 0 14px;position:relative}#mib .bf p{font:400 23px/1.3 "Patrick Hand",Nunito,cursive;color:#14102e;margin:0 0 10px}#mib .bf .un{font-size:28px;padding-right:110px;text-align:right}.bf svg{position:absolute;right:14px;bottom:8px;width:88px}
 @media(max-width:760px){#sprung{bottom:84px}}@media(max-width:480px){#opt{gap:4px!important}#opt>button{padding:0 6px;font-size:12px;flex:0 0 auto}}
 </style>
-<div id="mbar" hidden><span id="mb-n"></span><span id="mb-h"></span><div class="kbar"><i id="mb-i"></i></div><span id="mb-s"></span></div><div id="sprung"><button id="sprintb" aria-pressed="false" hidden>Sprint</button><button id="jumpb">Springen</button></div>
+<div id="mbar" hidden><span id="mb-n"></span><span id="mb-h"></span><div class="kbar"><i id="mb-i"></i></div><span id="mb-s"></span></div><div id="sprung"><button id="sprintb" aria-pressed="false" hidden>Sprint</button><button id="jumpb">Jump</button></div>
 <style>
 #spiel{position:fixed;inset:0;z-index:20;display:grid;grid-template-rows:auto 1fr;background:#5f4029;padding:0 10px 10px}
 #spielk{display:flex;align-items:center;gap:12px;min-height:54px;padding:5px 2px;color:#fff6e4;background:repeating-linear-gradient(90deg,#0000 0 118px,rgba(30,15,8,.35) 118px 120px)}
@@ -140,26 +140,26 @@ button:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
 #tore p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.7);opacity:0;transition:.25s .3s;margin:0;background:#e8cf9a;color:#4a2614;border:5px solid #7a4a2a;border-radius:16px;padding:16px 28px;font:400 clamp(24px,4vw,38px)/1.1 "Lilita One",Nunito,sans-serif;text-align:center;max-width:86vw}#tore.zu p{transform:translate(-50%,-50%);opacity:1}#tore p img{display:block;width:74px;height:74px;margin:0 auto 6px}
 @media(max-width:760px),(max-height:500px){#spiel{padding:0}#spielk{min-height:46px;padding:2px 8px}#spielk img,#spielo{display:none}#spielt{font-size:18px}#spielzu{min-height:38px;font-size:14px;padding:0 11px}#spielf{border-radius:0}}
 </style>
-<div id="spiel" role="dialog" aria-labelledby="spielt" hidden><div id="spielk"><img src="logo.svg" alt=""><div><b id="spielt"></b><span id="spielo"></span></div><button id="spielzu">Zurück in die Stadt</button></div></div>
+<div id="spiel" role="dialog" aria-labelledby="spielt" hidden><div id="spielk"><img src="logo.svg" alt=""><div><b id="spielt"></b><span id="spielo"></span></div><button id="spielzu">Back to town</button></div></div>
 <div id="tore" hidden aria-hidden="true"><i></i><i></i><p><img src="logo.svg" alt=""><span id="tort"></span></p></div>
 <script src="game.js?v=19"></script>
 <script src="skills.js?v=2"></script>
 <script src="vocab-u2.js?v=10"></script><script src="vocab-u3.js?v=1"></script>
-<script src="arcade-data.js?v=1"></script><script src="town-missions.js?v=3"></script>
+<script src="arcade-data.js?v=1"></script><script src="town-missions.js?v=4"></script>
 <script>
 /* Erst die Daten holen, dann die Stadt bauen. Ohne Anmeldung geht es zur Startseite. Klappt etwas nicht, steht das auf dem Bildschirm. */
-function ladeFehler(t) { const L = document.getElementById("load"); if (!L || L.querySelector("button")) return; L.innerHTML = '<span style="display:block;margin:0 auto 14px;max-width:620px;padding:0 16px;font-size:22px"></span><button onclick="location.reload()">Noch einmal versuchen</button> <button onclick="location.href=\'./\'">Zur Startseite</button>'; L.firstChild.textContent = t; }
+function ladeFehler(t) { const L = document.getElementById("load"); if (!L || L.querySelector("button")) return; L.innerHTML = '<span style="display:block;margin:0 auto 14px;max-width:620px;padding:0 16px;font-size:22px"></span><button onclick="location.reload()">Try again</button> <button onclick="location.href=\'./\'">Home page</button>'; L.firstChild.textContent = t; }
 (async () => { try {
   const se = E8.getSession(), L = document.getElementById("load"), lade = u => new Promise((ok, no) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = no; document.body.append(s); });
   if (!se) { location.replace("./"); return; }
-  const lahm = setTimeout(() => ladeFehler("Der Server antwortet gerade nicht. Prüfe die Internetverbindung."), 45000), malen = () => new Promise(ok => { requestAnimationFrame(() => setTimeout(ok, 30)); setTimeout(ok, 400); }); L.textContent = "Deine Daten werden geholt …";
+  const lahm = setTimeout(() => ladeFehler("The server isn’t answering. Check your internet connection."), 45000), malen = () => new Promise(ok => { requestAnimationFrame(() => setTimeout(ok, 30)); setTimeout(ok, 400); }); L.textContent = "Getting your data …";
   const [a, b, c] = await Promise.all([E8.call("login"), E8.api("houses"), fetch("shop.json").then(r => r.json()).catch(() => null), lade("three.min.js").catch(() => 0), lade("house.js?v=17").catch(() => 0)]);
-  clearTimeout(lahm); if (L.querySelector("button")) return; L.textContent = "Die Stadt wird gebaut …";
+  clearTimeout(lahm); if (L.querySelector("button")) return; L.textContent = "Building the town …";
   const s = E8.getSession(); if (!s) { location.replace("./"); return; }
   /* Testphase: nur Nr. 30. Freigabe fuer alle: diese Zeile loeschen und den Link in index.html fuer alle zeigen */
   if (String(s.state.nr) !== "30" && !window.CIUDAD_OFFEN) { location.replace("./"); return; }
-  if (!s.state.ciudad) { ladeFehler("Für diesen Kurs fehlt noch die neue Code.gs."); return; }
-  if (!window.THREE) { L.textContent = "Keine Verbindung. Lade die Seite neu."; return; }
+  if (!s.state.ciudad) { ladeFehler("The new Code.gs is missing for this course."); return; }
+  if (!window.THREE) { L.textContent = "No connection. Reload the page."; return; }
   window.HAUSTEILE = Object.fromEntries(((window.HOUSE && (HOUSE.CATALOG || HOUSE.ITEMS)) || []).map(x => [x.id, x]));
   window.ECHT = { alt: s, houses: (b.ok && b.houses) || [], offline: !a.ok };
   (window.missionStand = () => {
@@ -168,7 +168,7 @@ function ladeFehler(t) { const L = document.getElementById("load"); if (!L || L.
   MISSIONEN.liste.filter(m => m.pre).forEach(m => { const B = Object.values(VOCAB).flatMap(u => u.sections).filter(x => x.id.indexOf(m.pre) === 0), nx = B.find(x => !sterne[x.id]) || B[0]; if (nx) m.f = "boss.html?id=" + nx.id; m.stand = B.every(x => sterne[x.id]) ? Math.min(...B.map(x => sterne[x.id])) : 0; });
   })();
   if (s.state.teacher) document.getElementById("kmtest").hidden = false;
-  await malen(); await lade("town.js?v=3"); setTimeout(() => ladeFehler("Die Stadt lässt sich auf diesem Gerät nicht aufbauen. Vielleicht ist der Browser zu alt."), 60000);
- } catch (e) { ladeFehler("Die Stadt konnte nicht geladen werden. (" + String((e && e.message) || "Netzwerk").slice(0, 120) + ")"); } })();
+  await malen(); await lade("town.js?v=4"); setTimeout(() => ladeFehler("The town can’t be built on this device. Maybe the browser is too old."), 60000);
+ } catch (e) { ladeFehler("The town couldn’t be loaded. (" + String((e && e.message) || "Netzwerk").slice(0, 120) + ")"); } })();
 </script>
 </body></html>
