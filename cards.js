@@ -3,6 +3,7 @@
 window.CROMOS = [
   { id: "one-ones", f: "🕵️", n: "The Camera Thief", c: "#2a3a5a", t: "Somebody stole a camera at Camden Market. Which one? The expensive one!", de: "aus The Camden Market Camera Case" },
   { id: "tags-thanksgiving", f: "🐕", n: "Buster", c: "#5a2a10", t: "Robert's dog. He loves turkey – a whole one, doesn't he?", de: "aus The Missing Turkey" },
+  { id: "if-two", f: "🤖", n: "WILMA", c: "#0f4a52", t: "The What-If Machine from Boston. If she had a heart, it would be yours.", de: "aus The What-If Machine" },
   { id: "christmas-escape", f: "👺", n: "Gus the Grumpy Gremlin", c: "#0c3a2a", t: "He hated Christmas – until he got a cup of hot chocolate.", de: "aus Operation Snow Globe" },
   { id: "if-clauses", f: "👩🏽‍🚀", n: "Commander Lee", c: "#1a2a5a", t: "Captain of the spaceship Orion. If the oxygen runs out, she will stay calm.", de: "aus Mission Orion" },
   { id: "modals-time", f: "👩‍🔬", n: "Dr. Kowalski", c: "#4a3a1a", t: "Science teacher in Kansas. She built a time machine in the school basement.", de: "aus The Time Machine" },
@@ -11,7 +12,7 @@ window.CROMOS = [
   { id: "tele-1", f: "👩🏼", n: "Lena", c: "#2a5a5a", t: "15, from Höxter, exchange student in Ohio. Who sent the strange message?", de: "aus der Serie Exchange Year" },
   { id: "verbs", f: "🕹️", n: "Verb Blaster", c: "#3a0a6a", t: "An arcade machine from 1985. Go – went – gone … or GAME OVER!", de: "Arcade" },
   { id: "adv-24", f: "🦌", n: "The Christmas Stag", c: "#0f3a2a", t: "He only appears at Christmas. Merry Christmas and a Happy New Year!", de: "Adventskalender, Türchen 24" }
-];
+].filter(function (c) { return c.id !== "if-two" || !window.FREI || FREI(c.id); });
 /* Vokabel-Bosse bekommen automatisch eine Karte */
 (function () {
   const E = { tornado: "🌪️", robot: "🤖", ghost: "👻", bossy: "😠", slime: "🟢", manager: "💼", locker: "🗄️", daredevil: "🛢️", turkey: "🦃" };

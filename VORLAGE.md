@@ -154,3 +154,7 @@ Alle Kurs-Seiten heißen „The Hirsch Games“. Dateien: `logo.svg` (goldene Na
 - Neue Unit: in `arcade.html` das `vocab-uX.js` genauso einbinden wie in `boss.html`. Die Unit erscheint dann von selbst in der Auswahl.
 - Münzen und Sterne laufen über `E8.reportInto` wie bei allen Spielen. **Kein neuer Code.gs nötig**, der Server nimmt neue Spiel-IDs an.
 - Nach Änderungen die `?v=`-Nummer in `arcade.html` erhöhen.
+
+## 15. Spiele zuerst nur für die Lehrkraft (seit 31.12.2026)
+- `frei.js`: Neue Spiel-ID mit `false` eintragen, dann sehen Lobby, Profilkarte, Album und Stadt sie nur bei Nr. 30. Freigabe für alle: auf `true` setzen und `frei.js?v=` in allen HTML-Dateien erhöhen.
+- Bisher: `if-two` (what-if.html, „The What-If Machine“, if clauses II, Unit 3 Station 2).
